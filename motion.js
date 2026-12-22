@@ -10,9 +10,9 @@
  *  - [data-parallax="n"]: desplazamiento suave con el scroll.
  *  - [data-count]: contadores animados.
  *  - .magnetic: botones que siguen apenas al mouse.
- *  - [data-glow]: brillo que sigue al mouse dentro de un bloque.
  *  - [data-nav]: el menú se oculta al bajar, aparece al subir y se vuelve sólido fuera del hero.
- *  - [data-progress]: barra que se llena con el scroll de su sección.
+ *  - [data-capas]: el símbolo de la marca, cuyas capas se acomodan con el scroll.
+ *  - .con3d en <html>: habilita la escena 3D de la portada (portada.js).
  *
  * Todo anima solo opacity/transform (lo mueve la GPU). El contenido siempre está visible en reposo:
  * las animaciones arrancan cuando un bloque entra en pantalla. Respeta prefers-reduced-motion.
@@ -23,6 +23,11 @@
 
   var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reducido) html.classList.add("motion");
+
+  // Portada en 3D (portada.js): solo si hay WebGL. Se decide acá para que la página no salte al cargar.
+  if (!reducido && html.hasAttribute("data-splash")) {
+    try { if (document.createElement("canvas").getContext("webgl2")) html.classList.add("con3d"); } catch (e) { /* sin 3D */ }
+  }
 
   // Intro: solo en la portada, la primera vez de la sesión
   if (!reducido && html.hasAttribute("data-splash")) {
@@ -48,7 +53,6 @@
     entradas();
     scroll();
     magnetico();
-    brillo();
   });
 
   /* ---------- Títulos palabra por palabra ---------- */
@@ -212,7 +216,7 @@
     actualizar();
   }
 
-  /* ---------- Scroll: parallax, párrafos que se encienden, barras de progreso ----------
+  /* ---------- Scroll: parallax, párrafos que se encienden, símbolo en capas ----------
      Solo se calcula lo que está en pantalla (lo avisa un IntersectionObserver). En cada cuadro primero se
      leen todas las medidas y después se escribe, así el navegador no recalcula el diseño a mitad de camino.
      Los párrafos se encienden por escalones: solo se tocan las palabras que cambian. */
@@ -224,8 +228,8 @@
     document.querySelectorAll("[data-scrub]").forEach(function (el) {
       items.push({ el: el, tipo: "scrub", ref: el, ws: el.querySelectorAll(".sw"), n: -1 });
     });
-    document.querySelectorAll("[data-progress]").forEach(function (el) {
-      items.push({ el: el, tipo: "barra", ref: el.closest("section") || el.parentElement, v: -1 });
+    document.querySelectorAll("[data-capas]").forEach(function (el) {
+      items.push({ el: el, tipo: "capas", ref: el, cs: el.children, v: -1 });
     });
     if (!items.length) return;
 
@@ -264,8 +268,14 @@
           }
           it.n = n;
         } else {
-          var v = Math.round(Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (r.height * 0.8))) * 200) / 200;
-          if (v !== it.v) { it.el.style.transform = "scaleX(" + v + ")"; it.v = v; }
+          // 0 cuando el símbolo asoma, 1 cuando se ve entero: cada capa viene de un lado distinto
+          var v = Math.round(Math.min(1, Math.max(0, (vh - r.top) / Math.min(vh, r.height * 1.1))) * 400) / 400;
+          if (v === it.v) return;
+          for (var c = 0; c < it.cs.length; c++) {
+            var q = 1 - Math.min(1, Math.max(0, v * 1.9 - c * 0.1));
+            it.cs[c].style.transform = "translate3d(" + ((c % 2 ? 1 : -1) * q * q * q * 130).toFixed(2) + "%,0,0)";
+          }
+          it.v = v;
         }
       });
     }
@@ -290,28 +300,6 @@
     document.addEventListener("pointerout", function (e) {
       var b = e.target.closest && e.target.closest(".magnetic");
       if (b && !b.contains(e.relatedTarget)) { b.style.transform = ""; b._mx = b._my = 0; }
-    });
-  }
-
-  /* ---------- Brillo que sigue al mouse ---------- */
-  function brillo() {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    document.querySelectorAll("[data-glow]").forEach(function (zona) {
-      var luz = zona.querySelector(".glow");
-      if (!luz) return;
-      var x = 0, y = 0, tx = 0, ty = 0, corriendo = false;
-      function paso() {
-        x += (tx - x) * 0.12; y += (ty - y) * 0.12;
-        luz.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
-        if (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) requestAnimationFrame(paso); else corriendo = false;
-      }
-      zona.addEventListener("pointermove", function (e) {
-        var r = zona.getBoundingClientRect();
-        tx = e.clientX - r.left; ty = e.clientY - r.top;
-        zona.classList.add("is-glowing");
-        if (!corriendo) { corriendo = true; requestAnimationFrame(paso); }
-      }, { passive: true });
-      zona.addEventListener("pointerleave", function () { zona.classList.remove("is-glowing"); });
     });
   }
 })();

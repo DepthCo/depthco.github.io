@@ -34,7 +34,10 @@ Paleta "Óxido — marrón industrial" (definir como variables CSS en :root; aju
 ```
 - Marrón (nogal/óxido) es el color protagonista de la marca. Usar hueso como fondo general y alternar secciones en nogal o grafito para dar ritmo.
 - Motivo gráfico "capa por capa": líneas horizontales finas y paralelas (como capas de impresión) en fondos sutiles, bandas y en el hover de tarjetas.
-- Diseño: la versión original (hero claro, secciones con líneas de capa) con las animaciones tomadas de crosta: intro con el símbolo (solo la primera visita de la sesión), sin banda en movimiento (era copia), títulos `[data-split]` palabra por palabra, párrafo `[data-scrub]` que se enciende, `.magnetic`, `[data-glow]` en el hero, `[data-progress]` en los pasos y `[data-nav]` (menú que se oculta al bajar). Llaveros y lámparas protagonizan desde la barra superior "Repuestos · Llaveros (desde $X) · Lámparas" (.mundos), igual que en sus páginas; sin sección de productos en la portada.
+- Portada (dic-2026): escena 3D en `portada.js` (three.js). Un engranaje de ejemplo se imprime capa por capa en el hero y, con el scroll, cuenta los 4 pasos: se rompe (fotos), se escanea y queda el plano con cotas (relevamiento), se imprime (prueba) y engrana girando (repuesto final). Fondos: hueso, nogal, grafito, hueso. Es una pieza explicativa, no una foto de producto.
+  - Todo sale de un número `u` de 0 a 5 (ver comentario en portada.js). En la consola, `DepthCoEscena.ver(2.4)` muestra un momento puntual.
+  - Sin WebGL o con movimiento reducido no se pone la clase `.con3d`: hero quieto con el símbolo y pasos como lista. Mantener esa versión andando.
+- Resto de la página: intro con el símbolo (solo la primera visita de la sesión), sin banda en movimiento (era copia), títulos `[data-split]` palabra por palabra, párrafo `[data-scrub]` que se enciende, `.magnetic`, `[data-nav]` (menú que se oculta al bajar) y `[data-capas]` (el símbolo del cierre se arma en capas). Llaveros y lámparas protagonizan desde la barra superior "Repuestos · Llaveros (desde $X) · Lámparas" (.mundos), igual que en sus páginas; sin sección de productos en la portada.
 - Movimiento en `motion.js` (sin librerías). TODO entra de ARRIBA HACIA ABAJO, solo opacity/transform (nada de clip-path en bloques grandes ni backdrop-filter), respetar prefers-reduced-motion. El contenido siempre visible en reposo.
 - Llaveros: marketing con el precio MÁS BAJO primero ("desde $X c/u comprando N o más") en el hero, en la portada y en la tabla de precios (ordenada del más barato al más caro, con "Mejor precio").
 - Logo: "Co anidado" (símbolo C con la o adentro + "Depth"), en color de la paleta, nunca en blanco y negro. Archivo en /img/logo.svg (o .png). Si todavía no está, dejar un placeholder de texto "DepthCo" en nogal y un TODO.
@@ -172,8 +175,8 @@ Precio estimado: $<total> ($<unitario> c/u)
 
 ## Estructura de la página
 1. Hero: "Tu repuesto discontinuado, fabricado en días. Solo necesitamos una foto." + "Precio al instante" + botones "Cotizá con una foto" (principal) y "Tengo el archivo" (secundario)
-2. Servicios: REPUESTOS A MEDIDA / RELEVAMIENTO (primero y destacado, con los 3 niveles y precios "desde"), prototipos, series cortas, multicolor
-3. Cómo trabajamos (relevamiento en 4 pasos)
+2. Cómo trabajamos (relevamiento en 4 pasos, en la misma escena 3D del hero)
+3. Servicios: los 3 niveles de diseño con precio "desde" (cada uno abre el cotizador con ese nivel elegido), prototipos, series cortas, multicolor
 4. Cotizador (sección central, 2 pestañas)
 5. Materiales (cuándo usar cada uno)
 6. Trabajos realizados: POSTERGADO, no incluir por ahora
