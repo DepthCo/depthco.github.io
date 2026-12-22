@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-AR">
+<html lang="es-AR" data-splash>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="pelicula.css">
   <link rel="stylesheet" href="llaveros.css">
   <script src="motion.js"></script>
+  <script src="apertura.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -56,7 +57,7 @@
               <p class="hero__lead">Impresos en 3D, en el color que quieras. Con tu nombre, con tu logo, del catálogo o con la idea que tengas. Mirá el precio al instante.</p>
               <div class="hero__ctas">
                 <a class="pill pill--light magnetic" href="#disenar">Diseñá el tuyo</a>
-                <a class="pill pill--line" href="#precios">Ver precios por cantidad</a>
+                <a class="pill pill--line" id="ll-hero-oferta" href="#precios">Ver precios por cantidad</a>
               </div>
             </div>
           </div>
@@ -88,6 +89,22 @@
 
     <section class="fotos" id="ll-fotos-sec" hidden aria-label="Llaveros hechos">
       <div class="wrap fotos__grid" id="ll-fotos"></div>
+    </section>
+
+    <!-- Oferta: sale sola de los precios del catálogo (llaveros.js). Si los tramos cambian, cambia el texto -->
+    <section class="oferta" id="oferta" hidden aria-labelledby="of-titulo">
+      <div class="wrap oferta__in">
+        <div class="oferta__txt">
+          <p class="kicker reveal" id="of-kicker"></p>
+          <h2 id="of-titulo" class="reveal"></h2>
+          <p class="oferta__lead reveal" id="of-lead"></p>
+          <div class="oferta__cta reveal">
+            <a class="pill pill--light magnetic" id="of-cta" href="#disenar"></a>
+          </div>
+          <p class="oferta__fine reveal" id="of-fine"></p>
+        </div>
+        <div class="oferta__barras" id="of-barras" role="img"></div>
+      </div>
     </section>
 
     <section class="tiers" id="precios">
@@ -181,6 +198,7 @@
                 <strong id="ll-logo-precio"></strong>
               </div>
               <p class="ticket__alert" id="ll-alerta" hidden></p>
+              <button type="button" class="ticket__pack" id="ll-pack" hidden></button>
               <a class="pill pill--wa magnetic" id="ll-wa" href="#" target="_blank" rel="noopener">
                 <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true" focusable="false"><use href="#ico-wa"/></svg>
                 Pedir por WhatsApp

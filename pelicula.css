@@ -36,8 +36,26 @@
   .con-peli .peli__pie { left: 20px; right: auto; bottom: calc(100lvh - 100svh + 14px); }
 }
 
+/* Celular: en la portada el botón flotante de WhatsApp espera, así no tapa los botones */
+@media (max-aspect-ratio: 1/1) {
+  .con-peli .wa-float { transition: opacity .3s, transform .4s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+  .con-peli.en-portada .wa-float:not(:focus-visible) { opacity: 0; visibility: hidden; transform: translate3d(0, 16px, 0); }
+}
+
 /* Celular acostado */
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .con-peli .peli__paso { margin-top: -92px; }
   .con-peli .peli__avance { bottom: 18px; }
 }
+
+/* ---------- Apertura con el logo (apertura.js) ----------
+   Tapa la página hasta el primer cuadro del lienzo; los textos de la portada esperan a que se abra el telón. */
+html.splash body { overflow: hidden; }
+html.splash:not(.splash-lienzo) body::before { content: ""; position: fixed; inset: 0; z-index: 199; background: #5B3A29; }
+html.splash .hero *, html.splash .intro-in > * { animation-play-state: paused !important; }
+
+/* Pasar de una página a otra: se funden y el logo queda en su lugar */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+[data-nav] img { view-transition-name: logo; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

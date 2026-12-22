@@ -173,38 +173,17 @@ a:hover { color: var(--oxido-hover); }
 .motion [data-split].is-in .wi { animation: word-in .95s var(--ease) calc(var(--i) * 40ms) both; }
 @keyframes word-in { from { transform: translate3d(0, -110%, 0); } to { transform: translate3d(0, 0, 0); } }
 
-/* Hero: el título entra palabra por palabra al cargar (después de la intro, si se muestra) */
-.motion .hero__title .wi { animation: word-in 1.05s var(--ease) calc(var(--intro) + .1s + var(--i) * 55ms) both; }
+/* Hero: el título entra palabra por palabra al cargar (si está la apertura, espera a que se abra el telón: .splash en pelicula.css) */
+.motion .hero__title .wi { animation: word-in 1.05s var(--ease) calc(.1s + var(--i) * 55ms) both; }
 .motion .hero-in { animation: drop-in 1s var(--ease) both; }
-.motion .hero__lead.hero-in { animation-delay: calc(var(--intro) + .55s); }
-.motion .hero__instant.hero-in { animation-delay: calc(var(--intro) + .8s); }
-.motion .hero__actions.hero-in { animation-delay: calc(var(--intro) + .68s); }
+.motion .hero__lead.hero-in { animation-delay: .55s; }
+.motion .hero__instant.hero-in { animation-delay: .8s; }
+.motion .hero__actions.hero-in { animation-delay: .68s; }
 
 /* Párrafo que se enciende con el scroll ([data-scrub]): sin transición, lo maneja motion.js por escalones */
 
 /* Botones que siguen apenas al mouse */
 .magnetic { transition: transform .5s var(--ease), background-color .25s, color .25s, border-color .25s; will-change: transform; }
-
-/* Intro: el símbolo se dibuja de arriba hacia abajo y una cortina nogal sube (solo la primera visita de la sesión) */
-:root { --intro: 0s; }
-html.splash { --intro: 1.3s; }
-html.splash body { overflow: hidden; }
-html.splash body::before, html.splash body::after { content: ""; position: fixed; z-index: 200; pointer-events: none; }
-html.splash body::before {
-  inset: 0; background: var(--nogal); pointer-events: auto;
-  animation: telon 1.9s cubic-bezier(.76, 0, .24, 1) both;
-}
-html.splash body::after {
-  left: 50%; top: 50%; width: 92px; height: 104px; margin: -52px 0 0 -46px;
-  background: url("img/simbolo-claro.svg") center / contain no-repeat;
-  animation: simbolo 1.9s var(--ease) both;
-}
-@keyframes telon { 0%, 60% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(0, -100%, 0); } }
-@keyframes simbolo {
-  0% { clip-path: inset(0 0 100% 0); opacity: 1; transform: none; }
-  38%, 55% { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
-  70%, 100% { clip-path: inset(0 0 0 0); opacity: 0; transform: translate3d(0, -24px, 0); }
-}
 
 /* Menú que se oculta al bajar y vuelve al subir */
 .topbar { transition: transform .55s var(--ease), box-shadow .3s; }

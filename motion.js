@@ -3,7 +3,7 @@
  * Se carga en <head>: marca el documento antes de que se pinte, así nada parpadea.
  *
  * Qué hace:
- *  - Intro con el símbolo (solo index, una vez por sesión; ver .splash en styles.css).
+ *  - Decide si va la apertura con el logo (una vez por sesión; la dibuja apertura.js).
  *  - Scroll arriba al entrar a cada página.
  *  - Entradas al scrollear: .reveal / .build (bloques) y [data-split] (títulos palabra por palabra, desde arriba).
  *  - [data-scrub]: párrafo que se "enciende" palabra por palabra mientras se scrollea.
@@ -28,14 +28,11 @@
   var ahorro = navigator.connection && navigator.connection.saveData;
   if (!reducido && !ahorro && window.ResizeObserver && window.ReadableStream && window.createImageBitmap) html.classList.add("con-peli");
 
-  // Intro: solo en la portada, la primera vez de la sesión
-  if (!reducido && html.hasAttribute("data-splash")) {
+  // Apertura con el logo (apertura.js): una vez por sesión, en la primera página que se abre
+  if (!reducido && html.hasAttribute("data-splash") && !location.hash && window.Path2D) {
     var visto = false;
     try { visto = sessionStorage.getItem("depthco-intro") === "1"; sessionStorage.setItem("depthco-intro", "1"); } catch (e) { /* sin storage: se muestra */ }
-    if (!visto) {
-      html.classList.add("splash");
-      setTimeout(function () { html.classList.remove("splash"); html.classList.add("splash-done"); }, 2600);
-    }
+    if (!visto) html.classList.add("splash");
   }
 
   // Empezar siempre arriba (no heredar el scroll de la página anterior)
@@ -196,11 +193,12 @@
     var barra = document.querySelector("[data-nav]");
     if (!barra) return;
     var hero = document.querySelector("[data-hero]");
-    var ultimo = window.scrollY, pendiente = false, limite = 10, solido = null, oculto = false;
-    function medir() { limite = hero ? hero.offsetHeight - barra.offsetHeight : 10; }
+    var ultimo = window.scrollY, pendiente = false, limite = 10, solido = null, oculto = false, arribaDeTodo = false, alto = 0;
+    function medir() { alto = window.innerHeight; limite = hero ? hero.offsetHeight - barra.offsetHeight : 10; }
     function actualizar() {
       pendiente = false;
       var y = window.scrollY;
+      if ((y < alto * 0.4) !== arribaDeTodo) { arribaDeTodo = !arribaDeTodo; html.classList.toggle("en-portada", arribaDeTodo); }
       if ((y > limite) !== solido) { solido = y > limite; barra.classList.toggle("is-solid", solido); }
       var ocultar = oculto;
       if (!reducido && !html.classList.contains("menu-open") && y > 320 && y > ultimo + 4) ocultar = true;
