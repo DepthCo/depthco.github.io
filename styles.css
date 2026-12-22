@@ -435,109 +435,50 @@ select:focus, input:focus { border-color: var(--oxido); outline: none; box-shado
 .footer a { color: #E9A47F; }
 
 
-/* ---------- Portada: hero + cómo trabajamos ----------
-   Sin .con3d (con movimiento reducido): hero común con imagen fija y los pasos como lista sobre grafito.
-   Con .con3d: la escena queda fija detrás del hero y los 4 pasos avanzan con el scroll (portada.js). */
-.hero { position: relative; padding: 48px 0 64px; }
-.hero__inner { position: relative; }
+/* ---------- Portada y cómo trabajamos (película que avanza con el scroll) ----------
+   La mecánica está en pelicula.css / pelicula.js. Acá, los colores y la letra de esta página.
+   Los pasos van sobre fondos distintos: es-clara / es-oscura dicen el color del texto. */
+.peli.hero { --peli-fondo: #cbc0b1; }
+.hero__inner { padding-top: 48px; padding-bottom: 32px; }
 .hero__title { max-width: 13em; margin-bottom: .45em; }
-.hero__lead { font-size: 1.1rem; max-width: 46ch; margin-bottom: 1.6em; }
+.hero__lead { font-size: 1.1rem; max-width: 40ch; margin-bottom: 1.6em; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero__instant { margin: 22px 0 0; max-width: 46ch; font-size: .95rem; color: #55504a; }
-.hero__instant strong { color: var(--oxido-hover); }
-.hero__quieto { width: min(92vw, 480px); height: auto; margin: 0 auto -32px; }
-.hero__pie { padding: 0 var(--gutter); margin: 0; font-size: .85rem; color: var(--texto-2); }
-@media (min-width: 900px) {
-  .hero { padding: 96px 0 120px; }
-  .hero__inner > * { max-width: 600px; }
-  .hero .hero__lead { max-width: 40ch; }
-  .hero__quieto { position: absolute; right: max(2vw, calc(50vw - 640px)); top: 50%; width: min(44vw, 620px); margin: 0; transform: translateY(-50%); }
-  .hero__pie { position: absolute; right: max(24px, calc(50vw - 584px)); bottom: 28px; padding: 0 84px 0 0; }
-}
-.escena { background: var(--grafito); color: var(--hueso); padding: 72px 0; }
-.escena h2, .escena h3 { color: inherit; }
-.escena h2 { margin-bottom: 1em; }
-.escena canvas, .fondo, .visor, .cota, .cotas, .avance, .paso__capa { display: none; }
-.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
-.paso h3 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); line-height: 1.08; }
-.paso p { max-width: 40ch; margin: 0; }
-.paso .btn { margin-top: 20px; }
-@media (min-width: 800px) { .pasos { grid-template-columns: repeat(2, 1fr); gap: 44px 56px; } }
-
-.con3d .hero__quieto { display: none; }
-.con3d .relato { --barra: 107px; display: grid; position: relative; height: 760vh; height: 760lvh; }
+.hero__instant { margin: 22px 0 0; max-width: 40ch; font-size: .95rem; }
+.hero__instant strong { color: var(--nogal); }
+.peli__paso h3 { color: inherit; font-size: clamp(2.2rem, 3.9vw, 3.4rem); line-height: 1.04; letter-spacing: -.025em; margin: 0 0 .4em; }
+.peli__paso p { font-size: 1.12rem; }
+.peli__paso .btn { margin-top: 22px; }
+.peli__pie { color: var(--texto-2); padding: 0 var(--gutter); }
+.con-peli .peli__pie { right: 88px; padding: 0; }
+.con-peli .es-clara { color: var(--hueso); }
+.con-peli .es-oscura { color: var(--grafito); }
+.con-peli .es-oscura h3 { color: var(--nogal); }
+.con-peli .ancla { position: absolute; top: 19%; }
+.con-peli .hero__inner { padding-top: 107px; padding-left: var(--peli-izq); max-width: none; }
+.con-peli .hero__title { max-width: 9.6em; font-size: clamp(2.4rem, 4vw, 3.7rem); }
+.con-peli .hero__lead { max-width: 34ch; }
 /* opacity .999: con la barra opaca encima, Chromium recortaba el borde de abajo del canvas */
-.con3d .topbar { position: fixed; left: 0; right: 0; opacity: .999; }
-.con3d .relato > * { grid-area: 1 / 1; }
-.con3d .hero { z-index: 2; align-self: start; min-height: 100vh; min-height: 100svh; padding: calc(var(--barra) + 24px) 0 40px; pointer-events: none; }
-.con3d .hero__inner { pointer-events: none; }
-.con3d .hero a { pointer-events: auto; }
-.con3d .ancla { position: absolute; top: 14.6%; }
-.con3d .escena {
-  position: sticky; top: 0; align-self: start; height: 100vh; height: 100lvh; padding: 0;
-  overflow: hidden; background: var(--hueso); color: var(--nogal);
-  transition: color .3s;
+.con-peli .topbar { position: fixed; left: 0; right: 0; opacity: .999; }
+@media (max-aspect-ratio: 1/1) {
+  .con-peli .hero__inner { padding: 0 20px; }
+  .con-peli .hero__title { max-width: 16em; font-size: clamp(1.7rem, 6.9vw, 3.4rem); }
+  .con-peli .hero__lead { font-size: 1rem; max-width: 44ch; margin-bottom: 1.1em; }
+  .con-peli .hero__actions { gap: 8px; }
+  .con-peli .hero__actions .btn { padding: 10px 14px; font-size: .95rem; }
+  .con-peli .hero__instant { display: none; }
+  .peli__paso h3 { font-size: clamp(1.8rem, 7.4vw, 2.8rem); }
+  .peli__paso p { font-size: 1rem; }
 }
-.con3d .escena.es-oscura { color: var(--hueso); }
-.con3d .escena canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s var(--ease); }
-.con3d .escena.lista canvas { opacity: 1; }
-.con3d .fondo { display: block; position: absolute; inset: 0; transform: translate3d(0, -100%, 0); }
-.fondo--nogal { background: var(--nogal); }
-.fondo--nogal::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(rgba(237, 230, 218, .09) 1px, transparent 1px) 0 0 / 100% 48px,
-    linear-gradient(90deg, rgba(237, 230, 218, .09) 1px, transparent 1px) 0 0 / 48px 100%;
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .con-peli .hero__title { font-size: 1.5rem; max-width: 15em; }
+  .con-peli .hero__lead { font-size: .92rem; line-height: 1.4; margin-bottom: .9em; }
+  .con-peli .hero__instant { display: none; }
+  .con-peli .hero__actions .btn { min-height: 42px; padding: 7px 14px; font-size: .92rem; }
+  .con-peli .peli__paso h3 { font-size: 1.6rem; }
+  .con-peli .peli__paso p { font-size: .95rem; }
+  .con-peli .peli__paso .btn { margin-top: 12px; min-height: 42px; padding: 7px 16px; }
 }
-.fondo--grafito { background: radial-gradient(circle at 68% 46%, #48413a, var(--grafito) 62%); }
-.fondo--hueso { background: var(--hueso); }
-.con3d .escena__inner { position: absolute; inset: 0; pointer-events: none; }
-.con3d .escena__titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.con3d .pasos { display: block; }
-.con3d .paso { position: absolute; left: var(--gutter); right: var(--gutter); bottom: calc(100lvh - 100svh + 64px); opacity: 0; visibility: hidden; }
-.con3d .paso .btn { pointer-events: auto; }
-.con3d .paso__capa { display: block; margin-top: 18px; font-family: var(--f-titulo); font-weight: 600; font-size: 1.15rem; font-variant-numeric: tabular-nums; color: #F0A27A; }
-.con3d .avance { position: absolute; left: var(--gutter); right: calc(var(--gutter) + 72px); bottom: calc(100lvh - 100svh + 34px); display: flex; gap: 8px; opacity: 0; }
-.avance span { flex: 1; height: 3px; position: relative; overflow: hidden; }
-.avance span::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .25; }
-.avance i { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
-@media (min-width: 900px) {
-  .con3d .hero { display: flex; align-items: center; padding-bottom: 24px; }
-  .con3d .paso { right: auto; width: min(41%, 480px); top: 50%; bottom: auto; margin-top: -130px; }
-  .con3d .paso h3 { font-size: clamp(2.4rem, 4.2vw, 3.6rem); letter-spacing: -.025em; margin-bottom: .4em; }
-  .con3d .paso p { font-size: 1.12rem; }
-  .con3d .avance { right: auto; width: min(41%, 480px); bottom: 56px; }
-}
-@media (max-width: 899px) {
-  .con3d .hero__lead { font-size: 1rem; margin-bottom: 1.2em; }
-  .con3d .hero__actions { gap: 8px; }
-  .con3d .hero__actions .btn { padding: 10px 14px; font-size: .95rem; }
-  .con3d .hero__instant { display: none; }
-  .con3d .hero__pie { position: absolute; left: var(--gutter); right: 84px; bottom: 14px; padding: 0; font-size: .8rem; }
-}
-@media (min-width: 600px) and (max-width: 899px) { .hero h1 { font-size: 7.4vw; } .con3d .hero__lead { font-size: 1.2rem; } }
-@media (max-width: 899px) and (max-height: 700px) {
-  .con3d .hero { padding-top: calc(var(--barra) + 14px); }
-  .con3d .hero h1 { font-size: 1.8rem; }
-  .con3d .hero__lead { font-size: .95rem; line-height: 1.45; }
-}
-@media (max-width: 379px) { .con3d .hero__actions .btn { padding: 8px 10px; font-size: .88rem; } }
-
-/* Encuadre de cámara (paso 1) y cotas (paso 2) */
-.con3d .visor { display: block; position: absolute; opacity: 0; width: min(46vw, 640px); aspect-ratio: 1.06; left: 69%; top: 51%; transform: translate(-50%, -50%); }
-.visor i { position: absolute; width: 34px; height: 34px; border: solid var(--oxido); border-width: 3px 0 0 3px; }
-.visor i:nth-child(2) { right: 0; transform: rotate(90deg); }
-.visor i:nth-child(3) { right: 0; bottom: 0; transform: rotate(180deg); }
-.visor i:nth-child(4) { bottom: 0; transform: rotate(270deg); }
-.visor::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .5s; }
-.visor.disparo::after { opacity: .6; transition-duration: 0s; }
-.con3d .cotas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.cotas line { stroke: #F0A27A; stroke-width: 1.5; opacity: 0; }
-.con3d .cota {
-  display: block; position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap;
-  font-family: var(--f-titulo); font-weight: 600; font-size: .95rem; line-height: 30px; padding: 0 10px;
-  background: #F0A27A; color: var(--grafito);
-}
+@media (max-width: 379px) { .con-peli .hero__actions .btn { padding: 8px 8px; font-size: .84rem; } .con-peli .hero__lead { font-size: .94rem; } }
 
 /* ---------- Servicios: los tres niveles como lista de precios ---------- */
 @media (min-width: 900px) {

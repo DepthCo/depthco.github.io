@@ -40,6 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pelicula.css">
   <link rel="stylesheet" href="styles.css">
   <script src="motion.js"></script>
   <script type="importmap">
@@ -89,59 +90,49 @@
   </header>
 
   <main id="main">
-    <!-- 1. PORTADA + CÓMO TRABAJAMOS: una secuencia de renders que avanza con el scroll (portada.js) -->
-    <div class="relato">
-      <section id="inicio" class="hero" data-hero>
-        <div class="wrap hero__inner">
-          <h1 class="hero__title" data-split>Tu repuesto discontinuado, fabricado en días. Solo necesitamos una foto.</h1>
-          <p class="hero__lead hero-in">¿No tenés el archivo? No importa. Mandanos una foto y nosotros relevamos la pieza, la modelamos y la imprimimos en el material que necesita.</p>
-          <div class="hero__actions hero-in">
-            <a class="btn btn--primary magnetic" href="#cotizador" data-tab="foto">Cotizá con una foto</a>
-            <a class="btn btn--ghost magnetic" href="#cotizador" data-tab="archivo">Tengo el archivo</a>
+    <!-- 1. PORTADA + CÓMO TRABAJAMOS: una película de renders que avanza con el scroll (pelicula.js) -->
+    <section id="inicio" class="peli hero" data-peli="peliculas/torno" data-tramos="0,72,120,168,216,287" data-piso="0 CBC0B1,2.08 CBC0B1,2.17 99836E,2.32 4B2A19,3 4F3123,3.15 2A2521,4.12 26221D,4.26 CBC0B1" data-hero aria-label="DepthCo y cómo trabajamos">
+      <div class="peli__fija">
+        <canvas aria-hidden="true"></canvas>
+        <div class="peli__velo" data-desde="0" data-hasta="1.95" aria-hidden="true"></div>
+        <div class="peli__velo" data-desde="4.22" data-hasta="5" aria-hidden="true"></div>
+        <div class="peli__portada" data-desde="0" data-hasta="0.55">
+          <div class="wrap hero__inner">
+            <h1 class="hero__title" data-split>Tu repuesto discontinuado, fabricado en días. Solo necesitamos una foto.</h1>
+            <p class="hero__lead hero-in">¿No tenés el archivo? No importa. Mandanos una foto y nosotros relevamos la pieza, la modelamos y la imprimimos en el material que necesita.</p>
+            <div class="hero__actions hero-in">
+              <a class="btn btn--primary magnetic" href="#cotizador" data-tab="foto">Cotizá con una foto</a>
+              <a class="btn btn--ghost magnetic" href="#cotizador" data-tab="archivo">Tengo el archivo</a>
+            </div>
+            <p class="hero__instant hero-in"><strong>Precio al instante.</strong> Mientras otros responden "a convenir", acá lo ves ahora.</p>
           </div>
-          <p class="hero__instant hero-in"><strong>Precio al instante.</strong> Mientras otros responden "a convenir", acá lo ves ahora.</p>
         </div>
-        <img class="hero__quieto" src="secuencia/g/032.webp" alt="Tapa plástica negra de una Ford EcoSport, modelada en 3D" width="960" height="960" loading="lazy">
-        <p class="hero__pie hero-in"><span>Tapa de una Ford EcoSport que modelamos desde fotos. Render 3D.</span></p>
-      </section>
-
-      <section class="escena" aria-label="Cómo trabajamos">
-        <div class="fondo fondo--nogal" aria-hidden="true"></div>
-        <div class="fondo fondo--grafito" aria-hidden="true"></div>
-        <div class="fondo fondo--hueso" aria-hidden="true"></div>
-        <canvas id="escena-3d" aria-hidden="true"></canvas>
-        <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <svg class="cotas" aria-hidden="true"><line/><line/><line/></svg>
-        <span class="cota" aria-hidden="true">51 mm</span>
-        <span class="cota" aria-hidden="true">44 mm</span>
-        <span class="cota" aria-hidden="true">7 encastres</span>
-        <div class="wrap escena__inner">
-          <h2 class="escena__titulo">Capa por capa, de la foto al repuesto</h2>
-          <ol class="pasos">
-            <li class="paso">
-              <h3>Mandás fotos o la pieza</h3>
-              <p>De frente, de costado y de arriba, con una moneda o una regla al lado. Por WhatsApp, o la traés a San Isidro. También sirve un plano o un croquis.</p>
-            </li>
-            <li class="paso">
-              <h3>Relevamos y modelamos</h3>
-              <p>La medimos y la dibujamos en CAD, con la parte que falta. Te confirmamos precio final y plazo antes de imprimir.</p>
-            </li>
-            <li class="paso">
-              <h3>Prueba de encaje</h3>
-              <p>Imprimimos una muestra para verificar que calce en su lugar. Está incluida en las piezas de nivel medio.</p>
-              <p class="paso__capa" aria-hidden="true">Capa <span data-capa>0 de 196</span></p>
-            </li>
-            <li class="paso">
-              <h3>Repuesto final</h3>
-              <p>Lo fabricamos en el material definitivo y, si hace falta la del otro lado, la espejamos. El archivo queda guardado para la próxima.</p>
-              <a class="btn btn--primary" href="#cotizador" data-tab="foto">Ver cuánto sale</a>
-            </li>
-          </ol>
-          <div class="avance" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
-        </div>
-      </section>
+        <img class="peli__quieta" src="peliculas/torno.webp" alt="Torno de taller con la palanca de velocidades partida" width="1440" height="810">
+        <h2 class="visually-hidden">Cómo trabajamos: de la foto al repuesto</h2>
+        <ol class="peli__pasos">
+          <li class="peli__paso es-oscura" data-desde="0.95" data-hasta="1.92">
+            <h3>Mandás fotos o la pieza</h3>
+            <p>De frente, de costado y de arriba, con una moneda o una regla al lado. Por WhatsApp, o la traés a San Isidro. También sirve un plano o un croquis.</p>
+          </li>
+          <li class="peli__paso es-clara" data-desde="2.14" data-hasta="2.95">
+            <h3>Relevamos y modelamos</h3>
+            <p>La medimos y la dibujamos en CAD, con la parte que falta. Te confirmamos precio final y plazo antes de imprimir.</p>
+          </li>
+          <li class="peli__paso es-clara" data-desde="3.05" data-hasta="3.95">
+            <h3>Prueba de encaje</h3>
+            <p>Imprimimos una muestra para verificar que calce en su lugar. Está incluida en las piezas de nivel medio.</p>
+          </li>
+          <li class="peli__paso es-oscura" data-desde="4.36" data-hasta="5">
+            <h3>Y la máquina vuelve a andar</h3>
+            <p>Fabricamos el repuesto final en el material que necesita. El archivo queda guardado para la próxima.</p>
+            <a class="btn btn--primary" href="#cotizador" data-tab="foto">Ver cuánto sale</a>
+          </li>
+        </ol>
+        <div class="peli__avance" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+        <p class="peli__pie" data-desde="0" data-hasta="0.7">Render 3D ilustrativo</p>
+      </div>
       <span id="como-trabajamos" class="ancla"></span>
-    </div>
+    </section>
 
     <!-- 2. SERVICIOS -->
     <section id="servicios" class="section">
@@ -453,7 +444,7 @@
   <script src="pricing.js"></script>
   <script src="catalogo-datos.js"></script>
   <script src="main.js"></script>
-  <script src="portada.js"></script>
+  <script src="pelicula.js"></script>
   <script src="cotizador-foto.js"></script>
   <script type="module" src="cotizador-archivo.js"></script>
 </body>

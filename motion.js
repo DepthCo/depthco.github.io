@@ -12,7 +12,7 @@
  *  - .magnetic: botones que siguen apenas al mouse.
  *  - [data-nav]: el menú se oculta al bajar, aparece al subir y se vuelve sólido fuera del hero.
  *  - [data-capas]: el símbolo de la marca, cuyas capas se acomodan con el scroll.
- *  - .con3d en <html>: habilita la escena 3D de la portada (portada.js).
+ *  - .con-peli en <html>: habilita la película que avanza con el scroll (pelicula.js).
  *
  * Todo anima solo opacity/transform (lo mueve la GPU). El contenido siempre está visible en reposo:
  * las animaciones arrancan cuando un bloque entra en pantalla. Respeta prefers-reduced-motion.
@@ -24,8 +24,9 @@
   var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reducido) html.classList.add("motion");
 
-  // Portada animada (portada.js). Se decide acá para que la página no salte al cargar.
-  if (!reducido && html.hasAttribute("data-splash") && window.createImageBitmap && window.ResizeObserver) html.classList.add("con3d");
+  // Película que avanza con el scroll (pelicula.js). Se decide acá para que la página no salte al cargar.
+  var ahorro = navigator.connection && navigator.connection.saveData;
+  if (!reducido && !ahorro && window.ResizeObserver && window.ReadableStream && window.createImageBitmap) html.classList.add("con-peli");
 
   // Intro: solo en la portada, la primera vez de la sesión
   if (!reducido && html.hasAttribute("data-splash")) {

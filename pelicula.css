@@ -1,0 +1,43 @@
+/* DepthCo — película que avanza con el scroll (pelicula.js). La comparten las tres páginas; cada una pone sus colores y su letra. */
+
+/* Sin .con-peli (movimiento reducido, ahorro de datos): imagen quieta arriba y los pasos como lista */
+.peli { position: relative; }
+.peli canvas, .peli__velo, .peli__avance { display: none; }
+.peli__quieta { width: 100%; height: auto; }
+.peli__pasos { list-style: none; margin: 0 auto; padding: 40px 16px 56px; max-width: 1120px; display: grid; gap: 28px; }
+.peli__pasos p { max-width: 42ch; margin: .5em 0 0; }
+@media (min-width: 800px) { .peli__pasos { grid-template-columns: repeat(2, 1fr); gap: 40px 56px; } }
+
+.con-peli .peli { --peli-izq: clamp(24px, 5.5vw, 130px); height: 520vh; height: 520lvh; }
+.con-peli .peli__fija { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--peli-fondo, var(--grafito)); }
+.con-peli .peli canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; }
+.con-peli .peli.lista canvas { opacity: 1; }
+/* Aclara el lado del texto donde la imagen es clara */
+.con-peli .peli__velo { display: block; position: absolute; inset: -40px auto -40px 0; width: 56%; background: linear-gradient(to right, var(--peli-fondo) 52%, transparent); }
+.con-peli .peli__quieta { display: none; }
+.con-peli .peli__pasos { display: block; position: static; padding: 0; max-width: none; }
+.con-peli .peli__paso { position: absolute; left: var(--peli-izq); width: min(38%, 440px); top: 50%; margin-top: -110px; opacity: 0; visibility: hidden; }
+.con-peli .peli__portada { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
+.con-peli .peli__portada a, .con-peli .peli__paso a { pointer-events: auto; }
+.con-peli .peli__avance { display: flex; gap: 8px; position: absolute; left: var(--peli-izq); width: min(38%, 440px); bottom: 48px; opacity: 0; mix-blend-mode: difference; color: #b8b2a8; }
+.peli__avance span { flex: 1; height: 3px; position: relative; overflow: hidden; }
+.peli__avance span::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .3; }
+.peli__avance i { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
+.peli__pie { font-size: .8rem; }
+.con-peli .peli__pie { position: absolute; right: 24px; bottom: 20px; margin: 0; }
+
+/* Celular y pantallas verticales: la imagen arriba, el texto abajo */
+@media (max-aspect-ratio: 1/1) {
+  .con-peli .peli__velo { display: none; }
+  .con-peli .peli { height: 460vh; height: 460lvh; }
+  .con-peli .peli__paso { left: 20px; right: 20px; width: auto; max-width: 560px; top: auto; margin: 0; bottom: calc(100lvh - 100svh + 58px); }
+  .con-peli .peli__portada { align-items: flex-end; padding-bottom: calc(100lvh - 100svh + 44px); }
+  .con-peli .peli__avance { left: 20px; right: 96px; width: auto; bottom: calc(100lvh - 100svh + 30px); }
+  .con-peli .peli__pie { left: 20px; right: auto; bottom: calc(100lvh - 100svh + 14px); }
+}
+
+/* Celular acostado */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .con-peli .peli__paso { margin-top: -92px; }
+  .con-peli .peli__avance { bottom: 18px; }
+}
