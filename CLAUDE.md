@@ -34,7 +34,14 @@ Paleta "Óxido — marrón industrial" (definir como variables CSS en :root; aju
 ```
 - Marrón (nogal/óxido) es el color protagonista de la marca. Usar hueso como fondo general y alternar secciones en nogal o grafito para dar ritmo.
 - Motivo gráfico "capa por capa": líneas horizontales finas y paralelas (como capas de impresión) en fondos sutiles, bandas y en el hover de tarjetas.
-- Diseño: la versión original (hero claro, secciones con líneas de capa) con las animaciones tomadas de crosta: intro con el símbolo (solo la primera visita de la sesión), sin banda en movimiento (era copia), títulos `[data-split]` palabra por palabra, párrafo `[data-scrub]` que se enciende, `.magnetic`, `[data-glow]` en el hero, `[data-progress]` en los pasos y `[data-nav]` (menú que se oculta al bajar). Llaveros y lámparas protagonizan desde la barra superior "Repuestos · Llaveros (desde $X) · Lámparas" (.mundos), igual que en sus páginas; sin sección de productos en la portada.
+- Portada (dic-2026): un torno de taller parado porque se le partió la palanca de velocidades. Con el scroll: sale la palanca rota, se apoya con moneda y regla, se releva (líneas de medición), se imprime en óxido, se coloca y el plato vuelve a girar. Es para el público B2B: máquina parada por una pieza de plástico.
+  - El torno está modelado sobre las medidas del Harrison M300, sin marca. Es un render y se aclara en pantalla.
+  - Es una película: renders hechos antes (Blender, trazado de rayos) en `peliculas/torno-g.mp4` (compu) y `torno-c.mp4` (celular, recorte vertical). `pelicula.js` elige el cuadro según el scroll con WebCodecs, funde cuadros vecinos y suaviza la rueda del mouse. `pelicula.css` tiene la mecánica; cada página, sus colores.
+  - Los mp4 van en H.264, sin cuadros B y con un cuadro clave cada 8 (si no, no se puede ir para atrás con fluidez).
+  - `data-tramos` dice en qué cuadro empieza cada paso; `data-piso`, el color del fondo en cada momento (celular); `data-desde`/`data-hasta`, cuándo se ve cada texto.
+  - Con movimiento reducido o ahorro de datos no se pone la clase `.con-peli`: imagen quieta y pasos como lista. Mantener esa versión andando.
+  - Descartados por el dueño: engranaje, tapa de EcoSport, rodete, perilla de cocina, cinta transportadora, motor, brazo robot.
+- Resto de la página: intro con el símbolo (solo la primera visita de la sesión), sin banda en movimiento (era copia), títulos `[data-split]` palabra por palabra, párrafo `[data-scrub]` que se enciende, `.magnetic`, `[data-nav]` (menú que se oculta al bajar) y `[data-capas]` (el símbolo del cierre se arma en capas). Llaveros y lámparas protagonizan desde la barra superior "Repuestos · Llaveros (desde $X) · Lámparas" (.mundos), igual que en sus páginas; sin sección de productos en la portada.
 - Movimiento en `motion.js` (sin librerías). TODO entra de ARRIBA HACIA ABAJO, solo opacity/transform (nada de clip-path en bloques grandes ni backdrop-filter), respetar prefers-reduced-motion. El contenido siempre visible en reposo.
 - Llaveros: marketing con el precio MÁS BAJO primero ("desde $X c/u comprando N o más") en el hero, en la portada y en la tabla de precios (ordenada del más barato al más caro, con "Mejor precio").
 - Logo: "Co anidado" (símbolo C con la o adentro + "Depth"), en color de la paleta, nunca en blanco y negro. Archivo en /img/logo.svg (o .png). Si todavía no está, dejar un placeholder de texto "DepthCo" en nogal y un TODO.
@@ -172,8 +179,8 @@ Precio estimado: $<total> ($<unitario> c/u)
 
 ## Estructura de la página
 1. Hero: "Tu repuesto discontinuado, fabricado en días. Solo necesitamos una foto." + "Precio al instante" + botones "Cotizá con una foto" (principal) y "Tengo el archivo" (secundario)
-2. Servicios: REPUESTOS A MEDIDA / RELEVAMIENTO (primero y destacado, con los 3 niveles y precios "desde"), prototipos, series cortas, multicolor
-3. Cómo trabajamos (relevamiento en 4 pasos)
+2. Cómo trabajamos (relevamiento en 4 pasos, en la misma escena 3D del hero)
+3. Servicios: los 3 niveles de diseño con precio "desde" (cada uno abre el cotizador con ese nivel elegido), prototipos, series cortas, multicolor
 4. Cotizador (sección central, 2 pestañas)
 5. Materiales (cuándo usar cada uno)
 6. Trabajos realizados: POSTERGADO, no incluir por ahora

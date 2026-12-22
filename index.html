@@ -40,6 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pelicula.css">
   <link rel="stylesheet" href="styles.css">
   <script src="motion.js"></script>
   <script type="importmap">
@@ -89,61 +90,85 @@
   </header>
 
   <main id="main">
-    <!-- 1. HERO -->
-    <section id="inicio" class="hero layers-bg" data-hero data-glow>
-      <div class="glow" aria-hidden="true"></div>
-      <div class="wrap hero__inner">
-        <p class="eyebrow hero-in">Impresión 3D · San Isidro, Buenos Aires</p>
-        <h1 class="hero__title" data-split>Tu repuesto discontinuado, fabricado en días. <span class="hero__sub">Solo necesitamos una foto.</span></h1>
-        <p class="hero__lead hero-in">¿No tenés el archivo? No importa. Mandanos una foto y nosotros relevamos la pieza, la modelamos y la imprimimos en el material que necesita.</p>
-        <div class="hero__instant hero-in">
-          <span class="badge">Precio al instante</span>
-          <p>Mientras otros responden "precio a convenir" en 24&nbsp;h hábiles, acá ves tu precio estimado ahora.</p>
+    <!-- 1. PORTADA + CÓMO TRABAJAMOS: una película de renders que avanza con el scroll (pelicula.js) -->
+    <section id="inicio" class="peli hero" data-peli="peliculas/torno" data-tramos="0,72,120,168,216,287" data-piso="0 CBC0B1,2.08 CBC0B1,2.17 99836E,2.32 4B2A19,3 4F3123,3.15 2A2521,4.12 26221D,4.26 CBC0B1" data-hero aria-label="DepthCo y cómo trabajamos">
+      <div class="peli__fija">
+        <canvas aria-hidden="true"></canvas>
+        <div class="peli__velo" data-desde="0" data-hasta="1.95" aria-hidden="true"></div>
+        <div class="peli__velo" data-desde="4.22" data-hasta="5" aria-hidden="true"></div>
+        <div class="peli__portada" data-desde="0" data-hasta="0.55">
+          <div class="wrap hero__inner">
+            <h1 class="hero__title" data-split>Tu repuesto discontinuado, fabricado en días. Solo necesitamos una foto.</h1>
+            <p class="hero__lead hero-in">¿No tenés el archivo? No importa. Mandanos una foto y nosotros relevamos la pieza, la modelamos y la imprimimos en el material que necesita.</p>
+            <div class="hero__actions hero-in">
+              <a class="btn btn--primary magnetic" href="#cotizador" data-tab="foto">Cotizá con una foto</a>
+              <a class="btn btn--ghost magnetic" href="#cotizador" data-tab="archivo">Tengo el archivo</a>
+            </div>
+            <p class="hero__instant hero-in"><strong>Precio al instante.</strong> Mientras otros responden "a convenir", acá lo ves ahora.</p>
+          </div>
         </div>
-        <div class="hero__actions hero-in">
-          <a class="btn btn--primary magnetic" href="#cotizador" data-tab="foto">Cotizá con una foto</a>
-          <a class="btn btn--ghost magnetic" href="#cotizador" data-tab="archivo">Tengo el archivo</a>
-        </div>
+        <img class="peli__quieta" src="peliculas/torno.webp" alt="Torno de taller con la palanca de velocidades partida" width="1440" height="810">
+        <h2 class="visually-hidden">Cómo trabajamos: de la foto al repuesto</h2>
+        <ol class="peli__pasos">
+          <li class="peli__paso es-oscura" data-desde="0.95" data-hasta="1.92">
+            <h3>Mandás fotos o la pieza</h3>
+            <p>De frente, de costado y de arriba, con una moneda o una regla al lado. Por WhatsApp, o la traés a San Isidro. También sirve un plano o un croquis.</p>
+          </li>
+          <li class="peli__paso es-clara" data-desde="2.14" data-hasta="2.95">
+            <h3>Relevamos y modelamos</h3>
+            <p>La medimos y la dibujamos en CAD, con la parte que falta. Te confirmamos precio final y plazo antes de imprimir.</p>
+          </li>
+          <li class="peli__paso es-clara" data-desde="3.05" data-hasta="3.95">
+            <h3>Prueba de encaje</h3>
+            <p>Imprimimos una muestra para verificar que calce en su lugar. Está incluida en las piezas de nivel medio.</p>
+          </li>
+          <li class="peli__paso es-oscura" data-desde="4.36" data-hasta="5">
+            <h3>Y la máquina vuelve a andar</h3>
+            <p>Fabricamos el repuesto final en el material que necesita. El archivo queda guardado para la próxima.</p>
+            <a class="btn btn--primary" href="#cotizador" data-tab="foto">Ver cuánto sale</a>
+          </li>
+        </ol>
+        <div class="peli__avance" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+        <p class="peli__pie" data-desde="0" data-hasta="0.7">Render 3D ilustrativo</p>
       </div>
+      <span id="como-trabajamos" class="ancla"></span>
     </section>
 
     <!-- 2. SERVICIOS -->
     <section id="servicios" class="section">
       <div class="wrap">
-        <header class="section__head">
-          <p class="eyebrow">Servicios</p>
+        <header class="section__head section__head--par">
           <h2 data-split>Fabricamos la pieza que ya no se consigue</h2>
+          <p data-scrub>Traés la pieza rota o discontinuada, o fotos con medidas. La medimos, la modelamos en CAD y te entregamos el repuesto. Si el original fallaba, te ofrecemos una versión mejorada: material técnico y refuerzos donde se rompía.</p>
         </header>
 
-        <article class="feature build">
-          <div class="feature__intro">
-            <p class="eyebrow eyebrow--light">Servicio principal</p>
-            <h3>Repuestos a medida y relevamiento</h3>
-            <p data-scrub>Traés o mandás la pieza rota o discontinuada (o fotos con medidas). La medimos, la modelamos en CAD, imprimimos una prueba de encaje y entregamos el repuesto. Si el original fallaba, te ofrecemos una versión mejorada: material técnico y refuerzos donde se rompía.</p>
-            <p class="claim">"Un repuesto discontinuado no vale lo que pesa: vale la máquina que vuelve a funcionar."</p>
-          </div>
-          <div class="levels" id="niveles-servicio">
-            <!-- Se completa desde config.js (NIVELES_DISENO) -->
-          </div>
-          <ul class="rules">
-            <li>Diseño e impresión se cobran por separado. Si ya tenés el archivo, pagás solo la impresión, por material y tiempo de máquina, sin importar lo compleja que sea la pieza.</li>
-            <li>El diseño se paga una sola vez. El archivo queda guardado en DepthCo: la próxima unidad o reposición solo paga impresión.</li>
-            <li>Plazos: simple 3–5 días hábiles, media 5–7, compleja a convenir. La competencia online tarda 7–10.</li>
-            <li>La muestra se recibe en San Isidro o por envío / moto a cargo del cliente.</li>
-            <li id="regla-bonificado"></li>
-          </ul>
-        </article>
+        <div class="niveles" id="niveles-servicio">
+          <!-- Se completa desde config.js (NIVELES_DISENO) -->
+        </div>
+        <p class="niveles__nota">Es el precio del diseño, que se paga una sola vez. La impresión va aparte, por material y tiempo de máquina.</p>
 
-        <div class="cards">
-          <article class="card build">
+        <ul class="rules">
+          <li class="build"><strong>¿Ya tenés el archivo?</strong> Pagás solo la impresión, sin importar lo compleja que sea la pieza.</li>
+          <li class="build"><strong>La próxima sale menos.</strong> El archivo queda guardado en DepthCo: la reposición solo paga impresión.</li>
+          <li class="build"><strong>¿Varias iguales?</strong> <span id="regla-bonificado"></span></li>
+          <li class="build"><strong>Cómo nos llega.</strong> La muestra se recibe en San Isidro, o por envío o moto a cargo del cliente.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="frase">
+      <div class="wrap">
+        <p class="frase__texto" data-scrub>Un repuesto discontinuado no vale lo que pesa: vale la máquina que vuelve a funcionar.</p>
+        <div class="otros">
+          <article class="build">
             <h3>Prototipos</h3>
             <p>De tu archivo a la pieza física en días, para probar forma, encaje y función antes de invertir en un molde.</p>
           </article>
-          <article class="card build">
+          <article class="build">
             <h3>Series cortas</h3>
-            <p>De 5 a 100 unidades con descuento por cantidad. Ideal para repuestos de reposición y piezas de mantenimiento.</p>
+            <p>De 5 a 100 unidades con descuento por cantidad. Ideal para reposición y piezas de mantenimiento.</p>
           </article>
-          <article class="card build">
+          <article class="build">
             <h3>Multicolor</h3>
             <p>Hasta 4 colores en una misma pieza: señalética, perillas con indicaciones, piezas de identificación.</p>
           </article>
@@ -151,45 +176,10 @@
       </div>
     </section>
 
-    <!-- 3. CÓMO TRABAJAMOS -->
-    <section id="como-trabajamos" class="section section--dark">
-      <div class="wrap">
-        <header class="section__head">
-          <p class="eyebrow eyebrow--light">Cómo trabajamos</p>
-          <h2 data-split>Capa por capa, de la foto al repuesto</h2>
-          <p class="section__lead build">¿No tenés el archivo? No importa. Mandanos una foto y nosotros relevamos la pieza.</p>
-        </header>
-        <div class="steps-track" aria-hidden="true"><span data-progress></span></div>
-        <ol class="steps">
-          <li class="step build">
-            <span class="step__n">01</span>
-            <h3>Mandás fotos o la pieza</h3>
-            <p>Por WhatsApp, o la traés a San Isidro. También sirve un plano o un croquis con medidas.</p>
-          </li>
-          <li class="step build">
-            <span class="step__n">02</span>
-            <h3>Relevamos y modelamos</h3>
-            <p>Medimos y la dibujamos en CAD. Te confirmamos precio final y plazo antes de imprimir.</p>
-          </li>
-          <li class="step build">
-            <span class="step__n">03</span>
-            <h3>Prueba de encaje</h3>
-            <p>Imprimimos una muestra para verificar que calce en su lugar. Incluida en piezas de nivel medio.</p>
-          </li>
-          <li class="step build">
-            <span class="step__n">04</span>
-            <h3>Repuesto final</h3>
-            <p>Lo fabricamos en el material definitivo. El archivo queda guardado para la próxima.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 4. COTIZADOR -->
+    <!-- 3. COTIZADOR -->
     <section id="cotizador" class="section section--quote">
       <div class="wrap">
         <header class="section__head">
-          <p class="eyebrow">Cotizador instantáneo</p>
           <h2 data-split>Tu precio, ahora</h2>
           <p class="section__lead build">Elegí cómo arrancar. El precio es estimado y lo confirmamos al revisar tu pieza o archivo.</p>
         </header>
@@ -354,25 +344,23 @@
       </div>
     </section>
 
-    <!-- 5. MATERIALES -->
+    <!-- 4. MATERIALES -->
     <section id="materiales" class="section section--walnut">
       <div class="wrap">
         <header class="section__head">
-          <p class="eyebrow eyebrow--light">Materiales</p>
           <h2 data-split>El material correcto para cada pieza</h2>
           <p class="section__lead build">Imprimimos en una Elegoo Centauri Carbon 2: CoreXY cerrada, boquilla endurecida a 350&nbsp;°C, cama a 110&nbsp;°C y hasta 4 colores. Volumen máximo de 256 × 256 × 256&nbsp;mm.</p>
         </header>
-        <div class="materials" id="lista-materiales">
+        <div class="materiales" id="lista-materiales">
           <!-- Se completa desde config.js (MATERIALES) -->
         </div>
       </div>
     </section>
 
-    <!-- 6. FAQ -->
+    <!-- 5. PREGUNTAS -->
     <section id="faq" class="section section--alt">
       <div class="wrap wrap--narrow">
         <header class="section__head">
-          <p class="eyebrow">Preguntas frecuentes</p>
           <h2 data-split>Lo que nos preguntan siempre</h2>
         </header>
         <div class="faq">
@@ -416,14 +404,14 @@
       </div>
     </section>
 
-    <!-- 7. CONTACTO -->
-    <section id="contacto" class="section section--dark">
+    <!-- 6. CONTACTO -->
+    <section id="contacto" class="section cierre">
+      <div class="cierre__simbolo" aria-hidden="true" data-capas></div>
       <div class="wrap contact">
-        <div class="build">
-          <p class="eyebrow eyebrow--light">Contacto</p>
+        <div>
           <h2 data-split>Contanos qué pieza necesitás</h2>
-          <p class="section__lead build">Respondemos por WhatsApp. Atendemos empresas, talleres e industrias de Zona Norte y particulares con una pieza puntual.</p>
-          <a class="btn btn--primary magnetic" href="https://wa.me/541161191201" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <p class="section__lead build">Atendemos empresas, talleres e industrias de Zona Norte, y particulares con una pieza puntual.</p>
+          <a class="btn btn--claro magnetic" href="https://wa.me/541161191201" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
         </div>
         <ul class="contact__list build">
           <li><span>WhatsApp</span><a href="https://wa.me/541161191201" target="_blank" rel="noopener">+54 11 6119-1201</a></li>
@@ -456,6 +444,7 @@
   <script src="pricing.js"></script>
   <script src="catalogo-datos.js"></script>
   <script src="main.js"></script>
+  <script src="pelicula.js"></script>
   <script src="cotizador-foto.js"></script>
   <script type="module" src="cotizador-archivo.js"></script>
 </body>

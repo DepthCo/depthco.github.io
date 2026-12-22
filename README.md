@@ -68,7 +68,19 @@ Los datos están en `data/catalogo.json` (se edita desde el panel). Los modelos 
 - **Llaveros:** el cliente elige con nombre, con logo, del catálogo o "Tengo una idea". Solo el logo paga diseño (una vez);
   el resto paga el precio por cantidad. Colores: la lista del panel más "Otro" (lo escribe el cliente).
 - **Lámparas:** sin precio cargado muestran "Consultá el precio" y el botón pide el precio por WhatsApp.
-- La web no usa imágenes generadas: solo fotos reales. Sin foto, el producto se muestra con texto.
+- Los productos se muestran con fotos reales. Sin foto, van con texto.
+
+## Películas (portada)
+
+La animación de la portada es un mp4 de renders que el scroll recorre cuadro por cuadro (`pelicula.js`). Para cambiarla se reemplazan
+`peliculas/torno-g.mp4` (compu, 16:9), `torno-c.mp4` (celular, recorte vertical) y `torno.webp` (imagen quieta). Tienen que ir en H.264, sin cuadros B
+y con un cuadro clave cada 8:
+
+```
+ffmpeg -framerate 30 -i %03d.png -c:v libx264 -bf 0 -g 8 -keyint_min 8 -sc_threshold 0 -pix_fmt yuv420p -crf 20 -movflags +faststart torno-g.mp4
+```
+
+Si cambia la cantidad de cuadros, actualizar `data-tramos` en `index.html`.
 
 ## Seguridad
 

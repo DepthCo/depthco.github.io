@@ -53,14 +53,14 @@
   if (niveles) {
     niveles.innerHTML = Object.keys(cfg.NIVELES_DISENO).map(function (k) {
       var n = cfg.NIVELES_DISENO[k];
-      var extra = n.incluye ? "Incluye " + n.incluye + ". " : "";
-      if (n.nota) extra += n.nota.charAt(0).toUpperCase() + n.nota.slice(1) + ". ";
-      return '<div class="level">' +
-        '<div class="level__top"><h4>' + esc(n.nombre) + '</h4>' +
-        '<span class="level__price"><small>desde</small>' + pesos(n.desde) + '</span></div>' +
-        '<p>' + esc(n.ejemplos.charAt(0).toUpperCase() + n.ejemplos.slice(1)) + '.</p>' +
-        '<p class="level__meta">' + esc(extra) + 'Modelado ' + esc(n.horas) + ' · Plazo ' + esc(n.plazo) + '.</p>' +
-        '</div>';
+      var extra = n.incluye ? "Incluye " + n.incluye + "." : "";
+      if (n.nota) extra += n.nota.charAt(0).toUpperCase() + n.nota.slice(1) + ".";
+      return '<a class="nivel build" href="#cotizador" data-tab="foto" data-nivel="' + esc(k) + '">' +
+        '<h3>' + esc(n.nombre) + '</h3>' +
+        '<p class="nivel__que">' + esc(n.ejemplos.charAt(0).toUpperCase() + n.ejemplos.slice(1)) + '.' +
+        (extra ? ' <span>' + esc(extra) + '</span>' : "") + '</p>' +
+        '<p class="nivel__plazo">' + esc(n.plazo) + '</p>' +
+        '<p class="nivel__precio"><small>desde</small> ' + pesos(n.desde) + '</p></a>';
     }).join("");
   }
   var bonif = document.getElementById("regla-bonificado");
@@ -68,21 +68,38 @@
     bonif.textContent = "Desde " + cfg.DISENO_BONIFICADO_DESDE + " unidades de la misma pieza, el diseño simple va bonificado.";
   }
 
-  // Materiales agrupados
+  // Materiales: se elige uno y se ve cuándo conviene
   var lista = document.getElementById("lista-materiales");
   if (lista) {
     var grupos = [["Estándar", "Estándar"], ["Técnico", "Técnicos"]];
-    lista.innerHTML = grupos.map(function (g) {
-      var items = cfg.MATERIALES.filter(function (m) { return m.grupo === g[0]; });
-      return '<div class="mgroup build"><h3>' + g[1] + '</h3><ul class="mlist">' +
-        items.map(function (m) {
-          return '<li><strong>' + esc(m.nombre) + '</strong><span class="muso">' + esc(m.uso) + '</span>' +
-            '<p>' + esc(m.cuando) + '</p></li>';
-        }).join("") + '</ul></div>';
-    }).join("");
+    lista.innerHTML = '<div class="materiales__lista">' + grupos.map(function (g) {
+      return '<fieldset><legend>' + g[1] + '</legend>' +
+        cfg.MATERIALES.filter(function (m) { return m.grupo === g[0]; }).map(function (m) {
+          return '<label class="mat"><input type="radio" name="ver-material" value="' + esc(m.id) + '"' +
+            (m.id === cfg.MATERIAL_RECOMENDADO ? " checked" : "") + '><span>' + esc(m.nombre) + '</span></label>';
+        }).join("") + '</fieldset>';
+    }).join("") + '</div><div class="ficha" aria-live="polite"></div>';
+    var ficha = lista.querySelector(".ficha");
+    var verMaterial = function (id) {
+      var m = cfg.MATERIALES.find(function (x) { return x.id === id; });
+      if (!m) return;
+      ficha.innerHTML = '<div class="ficha__in"><h3>' + esc(m.nombre) + '</h3>' +
+        '<p class="ficha__uso">' + esc(m.uso) + '</p><p>' + esc(m.cuando) + '</p>' +
+        '<a class="btn btn--claro" href="#cotizador" data-tab="foto" data-material="' + esc(m.id) + '">Cotizar en ' + esc(m.nombre) + '</a></div>';
+    };
+    lista.addEventListener("change", function (e) { verMaterial(e.target.value); });
+    verMaterial(cfg.MATERIAL_RECOMENDADO);
   }
 
-  // Animación "se construye" capa por capa
+  // Símbolo de la marca en capas (cierre de la página): motion.js las acomoda con el scroll
+  document.querySelectorAll("[data-capas]").forEach(function (caja) {
+    for (var i = 0; i < 9; i++) {
+      var c = document.createElement("i");
+      c.style.setProperty("--n", i);
+      caja.appendChild(c);
+    }
+  });
+
   // Pestañas del cotizador (accesibles con teclado)
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
   function activar(tab, foco) {
@@ -106,10 +123,27 @@
       if (j !== null) { e.preventDefault(); activar(tabs[j], true); }
     });
   });
-  document.querySelectorAll("[data-tab]").forEach(function (a) {
-    a.addEventListener("click", function () {
-      var t = document.getElementById("tab-" + a.getAttribute("data-tab"));
-      if (t) activar(t);
-    });
+  // Links al cotizador: abren la pestaña y, si corresponde, dejan elegido el nivel o el material
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-tab]");
+    if (!a) return;
+    var t = document.getElementById("tab-" + a.getAttribute("data-tab"));
+    if (t) activar(t);
+    var form = document.getElementById("form-foto");
+    if (a.hasAttribute("data-nivel")) form.nivel.value = a.getAttribute("data-nivel");
+    if (a.hasAttribute("data-material")) form.material.value = a.getAttribute("data-material");
+    if (a.hasAttribute("data-nivel") || a.hasAttribute("data-material")) form.dispatchEvent(new Event("change"));
   });
+
+  // Cuando cambia un precio, el número nuevo baja a su lugar
+  if (window.MutationObserver && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    ["foto-diseno", "foto-impresion", "archivo-total"].forEach(function (id) {
+      var n = document.getElementById(id), antes = n.textContent;
+      new MutationObserver(function () {
+        if (n.textContent === antes) return;
+        antes = n.textContent;
+        n.animate([{ opacity: 0, transform: "translate3d(0,-14px,0)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" });
+      }).observe(n, { childList: true, characterData: true, subtree: true });
+    });
+  }
 })();
