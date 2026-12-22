@@ -93,6 +93,32 @@ a { color: var(--oxido); }
 .pill--line:hover { color: #fff; box-shadow: inset 0 0 0 2px #fff; }
 @media (min-width: 900px) { .hero { padding: 80px 0 104px; } }
 
+/* Portada con película (pelicula.css). Los pasos van sobre fondos distintos: es-clara / es-oscura dicen el color del texto */
+.peli.hero { --peli-fondo: #1b1613; color: var(--hueso); padding: 0; overflow: visible; }
+.peli.hero h2 { color: inherit; font-size: clamp(2rem, 4.4vw, 3.6rem); }
+.peli__paso p { font-size: 1.12rem; margin: .7em 0 0; }
+.peli__paso .pill { width: auto; margin-top: 22px; }
+.peli__pie { color: rgb(237 230 218 / .72); }
+@media (min-aspect-ratio: 1/1) { .con-peli .peli .peli__pie { right: 104px; } }
+.con-peli .es-clara { color: var(--hueso); }
+.con-peli .peli__velo { width: 60%; background: linear-gradient(to right, rgb(20 15 12 / .78), rgb(20 15 12 / .62) 45%, transparent); }
+.con-peli .peli__portada .hero__text { max-width: min(50%, 560px); }
+.con-peli .peli__portada h1 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); }
+.con-peli .peli__portada .hero__precio { margin-top: 18px; }
+.con-peli .peli__portada .hero__precio strong { font-size: clamp(3.2rem, 6.4vw, 5.6rem); }
+.con-peli .top { position: fixed; left: 0; right: 0; }
+@media (max-aspect-ratio: 1/1) {
+  .con-peli .peli__portada .hero__text { max-width: 620px; }
+  .con-peli .peli__portada .kicker, .con-peli .peli__portada .hero__lead { display: none; }
+  .con-peli .peli__portada h1 { font-size: clamp(1.75rem, 7.6vw, 3rem); }
+  .con-peli .peli__portada .hero__precio { margin: 10px 0 2px; }
+  .con-peli .peli__portada .hero__precio strong { font-size: clamp(2.8rem, 13vw, 4.6rem); }
+  .con-peli .peli__portada .hero__precio-nota { margin-bottom: 12px; font-size: .84rem; }
+  .con-peli .peli__portada .pill { min-height: 46px; padding: 9px 18px; font-size: .96rem; }
+  .peli.hero h2 { font-size: clamp(1.8rem, 7.6vw, 2.8rem); }
+  .peli__paso p { font-size: 1rem; margin-top: .5em; }
+}
+
 /* ---------- Fotos reales (solo aparece si hay fotos en catalogo.js) ---------- */
 .fotos { padding: 48px 0 0; }
 .fotos__grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
@@ -303,3 +329,8 @@ textarea:focus { outline: none; border-color: var(--oxido); box-shadow: 0 0 0 4p
 .swatch__none { background: repeating-linear-gradient(45deg, transparent 0 5px, var(--linea) 5px 6px) !important; }
 .swatch__otro { display: grid !important; place-items: center; font-style: normal; font-weight: 700; color: var(--nogal); background: #F7F2EA; }
 .otro { margin-top: 4px; }
+
+/* Sin película (movimiento reducido): imagen quieta y pasos sobre óxido */
+html:not(.con-peli) .peli__quieta { margin-top: 36px; }
+html:not(.con-peli) .peli__paso .pill--wa { background: var(--hueso); color: var(--nogal); }
+html:not(.con-peli) .peli__pie { padding: 0 16px 24px; margin: 0; text-align: center; }

@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pelicula.css">
   <link rel="stylesheet" href="llaveros.css">
   <script src="motion.js"></script>
 </head>
@@ -40,19 +41,48 @@
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero__inner">
-        <div class="hero__text intro-in">
-          <p class="kicker">Llaveros personalizados</p>
-          <h1>Tu nombre, tu logo, tu marca.<br><span>En un llavero.</span></h1>
-          <p class="hero__precio"><small>desde</small> <strong id="ll-desde">$1.300</strong> <small>c/u</small></p>
-          <p class="hero__precio-nota" id="ll-desde-nota">Comprando 100 o más. También hacemos de a uno.</p>
-          <p class="hero__lead">Impresos en 3D, en el color que quieras. Con tu nombre, con tu logo, del catálogo o con la idea que tengas. Mirá el precio al instante.</p>
-          <div class="hero__ctas">
-            <a class="pill pill--light magnetic" href="#disenar">Diseñá el tuyo</a>
-            <a class="pill pill--line" href="#precios">Ver precios por cantidad</a>
+    <!-- Portada: película que avanza con el scroll (pelicula.js) -->
+    <section class="peli hero" data-peli="peliculas/llaveros" data-tramos="0,40,92,140,196,240" data-piso="0.00 2C180C,0.20 2A170C,0.40 261408,0.60 180F06,0.80 27231E,1.00 323132,1.15 333233,1.31 2B2724,1.46 1C1813,1.62 28231C,1.77 352F29,1.92 24201C,2.08 151310,2.25 171512,2.42 151310,2.58 141311,2.75 141412,2.92 141312,3.07 111111,3.21 2C2C2C,3.36 2E2E2F,3.50 2E2E2F,3.64 333334,3.79 39383A,3.93 242526,4.09 232425,4.27 27292A,4.45 282A2B,4.64 282A2C,4.82 282A2C,5.00 282B2C" data-hero aria-label="Cómo se hace tu llavero">
+      <div class="peli__fija">
+        <canvas aria-hidden="true"></canvas>
+        <div class="peli__velo" aria-hidden="true"></div>
+        <div class="peli__portada" data-desde="0" data-hasta="0.75">
+          <div class="wrap hero__inner">
+            <div class="hero__text">
+              <p class="kicker">Llaveros personalizados</p>
+              <h1>Tu nombre, tu logo, tu marca.<br><span>En un llavero.</span></h1>
+              <p class="hero__precio"><small>desde</small> <strong id="ll-desde">$1.300</strong> <small>c/u</small></p>
+              <p class="hero__precio-nota" id="ll-desde-nota">Comprando 100 o más. También hacemos de a uno.</p>
+              <p class="hero__lead">Impresos en 3D, en el color que quieras. Con tu nombre, con tu logo, del catálogo o con la idea que tengas. Mirá el precio al instante.</p>
+              <div class="hero__ctas">
+                <a class="pill pill--light magnetic" href="#disenar">Diseñá el tuyo</a>
+                <a class="pill pill--line" href="#precios">Ver precios por cantidad</a>
+              </div>
+            </div>
           </div>
         </div>
+        <img class="peli__quieta" src="peliculas/llaveros.webp" alt="Llavero de Nitro Gym con forma de pesa rusa, impreso en 3D, con llaves sobre una mesa de madera" width="1440" height="810">
+        <ol class="peli__pasos">
+          <li class="peli__paso es-clara" data-desde="1.12" data-hasta="1.98">
+            <h2>Lo imprimimos</h2>
+            <p>Nos pasás un nombre, tu logo o una idea, y lo hacemos capa por capa. La forma también la elegís vos.</p>
+          </li>
+          <li class="peli__paso es-clara" data-desde="2.06" data-hasta="2.95">
+            <h2>Con tus colores</h2>
+            <p>Hasta cuatro en la misma pieza. El logo es parte del llavero, no un sticker pegado.</p>
+          </li>
+          <li class="peli__paso es-clara" data-desde="3.03" data-hasta="3.85">
+            <h2>Miralo de cerca</h2>
+            <p>Esas líneas son las pasadas de la impresora. Cada color queda en su lugar, con el borde bien marcado.</p>
+          </li>
+          <li class="peli__paso es-clara" data-desde="4.15" data-hasta="5">
+            <h2>Uno o cientos</h2>
+            <p>Para tu gimnasio, tu marca o un regalo. Cuantos más pedís, menos sale cada uno.</p>
+            <a class="pill pill--wa magnetic" href="#disenar">Diseñá el tuyo</a>
+          </li>
+        </ol>
+        <div class="peli__avance" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+        <p class="peli__pie">Render 3D ilustrativo</p>
       </div>
     </section>
 
@@ -202,6 +232,7 @@
   </svg>
 
   <script src="config.js"></script>
+  <script src="pelicula.js"></script>
   <script src="catalogo-datos.js"></script>
   <script src="llaveros.js"></script>
 </body>

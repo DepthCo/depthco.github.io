@@ -80,7 +80,9 @@ y con un cuadro clave cada 8:
 ffmpeg -framerate 30 -i %03d.png -c:v libx264 -bf 0 -g 8 -keyint_min 8 -sc_threshold 0 -pix_fmt yuv420p -crf 20 -movflags +faststart torno-g.mp4
 ```
 
-Si cambia la cantidad de cuadros, actualizar `data-tramos` en `index.html`.
+La de llaveros funciona igual: `peliculas/llaveros-g.mp4`, `llaveros-c.mp4` y `llaveros.webp`, en `llaveros.html`.
+
+Si cambia la cantidad de cuadros, actualizar `data-tramos` en la página.
 
 ## Seguridad
 
