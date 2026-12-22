@@ -41,8 +41,8 @@ Paleta "Óxido — marrón industrial" (definir como variables CSS en :root; aju
   - `data-tramos` dice en qué cuadro empieza cada paso; `data-piso`, el color del fondo en cada momento (celular); `data-desde`/`data-hasta`, cuándo se ve cada texto.
   - Con movimiento reducido o ahorro de datos no se pone la clase `.con-peli`: imagen quieta y pasos como lista. Mantener esa versión andando.
   - Descartados por el dueño: engranaje, tapa de EcoSport, rodete, perilla de cocina, cinta transportadora, motor, brazo robot.
-- Apertura (`apertura.js`, dic-2026): el símbolo se imprime capa por capa, se arma el logo, vuela al menú y el telón se abre en nueve capas. Una vez por sesión, en la primera página que se abre (las tres). Un toque o el scroll la adelantan. Es la única que imprime de abajo hacia arriba.
-- Resto de la página: menú propio, sin banda en movimiento (era copia), títulos `[data-split]` palabra por palabra, párrafo `[data-scrub]` que se enciende, `.magnetic`, `[data-nav]` (menú que se oculta al bajar) y `[data-capas]` (el símbolo del cierre se arma en capas). Llaveros y lámparas protagonizan desde la barra superior "Repuestos · Llaveros (desde $X) · Lámparas" (.mundos), igual que en sus páginas; sin sección de productos en la portada.
+- Apertura (`apertura.js`, dic-2026): el símbolo se imprime capa por capa, se arma el logo, vuela al menú y el telón se abre en nueve capas. Una vez por sesión, en la primera página que se abre (portada o llaveros). Un toque o el scroll la adelantan. Es la única que imprime de abajo hacia arriba.
+- Resto de la página: menú propio, sin banda en movimiento (era copia), títulos `[data-split]` palabra por palabra, párrafo `[data-scrub]` que se enciende, `.magnetic`, `[data-nav]` (menú que se oculta al bajar) y `[data-capas]` (el símbolo del cierre se arma en capas). Llaveros protagoniza desde la barra superior "Repuestos · Llaveros (desde $X)" (.mundos), igual que en su página; sin sección de productos en la portada.
 - Movimiento en `motion.js` (sin librerías). TODO entra de ARRIBA HACIA ABAJO, solo opacity/transform (nada de clip-path en bloques grandes ni backdrop-filter), respetar prefers-reduced-motion. El contenido siempre visible en reposo.
 - Película de llaveros (dic-2026, `peliculas/llaveros-*.mp4`, misma mecánica): la pesa rusa de Nitro Gym, el llavero real del dueño, tan realista que parezca foto. Terminado en una mesa con llaves, se imprime capa por capa, aparecen los colores, primer plano y piso de gimnasio con mancuerna. Es un render y se aclara en pantalla. Texturas y luces: Poly Haven (CC0).
 - Llaveros: marketing con el precio MÁS BAJO primero ("desde $X c/u comprando N o más") en el hero, en la portada y en la tabla de precios (ordenada del más barato al más caro, con "Mejor precio").
@@ -190,13 +190,12 @@ Precio estimado: $<total> ($<unitario> c/u)
 7. Preguntas frecuentes: ¿necesito el archivo? (no), ¿qué fotos mando?, ¿hacen series?, ¿qué pasa si no encaja? (prueba de encaje incluida en media), ¿me quedo con el archivo?, envíos
 8. Contacto + Instagram + botón flotante de WhatsApp en óxido
 
-## Catálogo de productos (llaveros y lámparas)
-- Páginas aparte: `llaveros.html` y `lamparas.html`. Misma paleta exacta (mismos hex, sin cambiar tonalidades), otra estética:
+## Catálogo de productos (llaveros)
+- Lámparas: SECCIÓN SACADA por pedido del dueño (dic-2026). No linkearla ni mencionarla. `lamparas.html` solo redirige a la portada; la página completa está en el commit f733ff1 y sus datos siguen en `data/catalogo.json`.
+- Página aparte: `llaveros.html`. Misma paleta exacta (mismos hex, sin cambiar tonalidades), otra estética:
   - Llaveros: bloques de color, formas redondeadas, Bricolage Grotesque. Personalizador con precio por cantidad.
-  - Lámparas: fondo grafito, serif (Fraunces), catálogo tipo revista.
 - Productos, precios y fotos solo en `data/catalogo.json` (lo leen las páginas con `catalogo-datos.js`). Pedido por WhatsApp con mensaje que empieza con "pedido:".
 - Llaveros: con nombre, con logo (único que cobra diseño, una vez), del catálogo o "Tengo una idea" (sin cargo de diseño). Colores libres: lista editable + "Otro".
-- Lámparas: precio opcional; sin precio, "Consultá el precio".
 
 ## Panel de administración (admin.html)
 - Para el dueño: edita `data/catalogo.json` y `config.js` con formularios y guarda vía API de GitHub (token fine-grained, Contents read/write, guardado solo en localStorage del dispositivo). Sin token, descarga los archivos.

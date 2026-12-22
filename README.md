@@ -46,7 +46,6 @@ Entrá a `https://depthco.github.io/admin.html` (guardalo en favoritos; no apare
 Desde ahí agregás y editás, sin tocar código:
 
 - **Llaveros:** precios por cantidad, diseño del logo, modelos del catálogo (con foto), colores, formas, fotos de trabajos.
-- **Lámparas:** modelos con foto, precio (vacío = "Consultá el precio") y link de Mercado Libre; colores; qué incluye y plazo.
 - **Precios de repuestos:** hora de máquina, preparación, mínimo, recargos, descuentos, diseño por nivel y materiales.
 
 **Guardar cambios** publica directo en GitHub y la web se actualiza en 1–2 minutos. Las fotos se achican solas antes de subirse.
@@ -60,14 +59,13 @@ Desde ahí agregás y editás, sin tocar código:
 El token queda guardado solo en ese navegador. Si perdés el celular o la compu, borralo en GitHub (Settings → Fine-grained tokens).
 Sin conexión, el panel deja descargar `catalogo.json` y `config.js` para subirlos a mano.
 
-## Catálogo: llaveros y lámparas
+## Catálogo: llaveros
 
-Dos páginas aparte, con la misma paleta y otra estética: `llaveros.html` y `lamparas.html`.
+Página aparte, con la misma paleta y otra estética: `llaveros.html`.
 Los datos están en `data/catalogo.json` (se edita desde el panel). Los modelos y precios que vienen cargados son de ejemplo.
 
 - **Llaveros:** el cliente elige con nombre, con logo, del catálogo o "Tengo una idea". Solo el logo paga diseño (una vez);
   el resto paga el precio por cantidad. Colores: la lista del panel más "Otro" (lo escribe el cliente).
-- **Lámparas:** sin precio cargado muestran "Consultá el precio" y el botón pide el precio por WhatsApp.
 - Los productos se muestran con fotos reales. Sin foto, van con texto.
 
 ## Películas (portada)
@@ -153,11 +151,11 @@ Si los gramos del cotizador se alejan mucho de los del slicer, ajustá `FACTOR_R
 | `index.html` | Página completa |
 | `styles.css` | Estilos (paleta Óxido en `:root`) |
 | `config.js` | Precios y constantes del cotizador de repuestos (también editable desde el panel) |
-| `data/catalogo.json` | Productos y precios del catálogo (llaveros y lámparas), editable desde el panel |
+| `data/catalogo.json` | Productos y precios del catálogo (llaveros), editable desde el panel |
 | `catalogo-datos.js` | Lee el catálogo para las páginas y el panel |
 | `admin.html` / `.css` / `.js` | Panel para editar catálogo y precios |
 | `llaveros.html` / `.css` / `.js` | Página de llaveros personalizados |
-| `lamparas.html` / `.css` / `.js` | Página de lámparas |
+| `lamparas.html` | Sección pausada: redirige a la portada |
 | `pricing.js` | Fórmulas de precio (sin DOM, se usan también en el test) |
 | `main.js` | Menú, animaciones, pestañas, contenido generado desde config |
 | `cotizador-foto.js` | Pestaña "Tengo una foto o la pieza" |

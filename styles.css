@@ -196,7 +196,7 @@ a:hover { color: var(--oxido-hover); }
   [data-scrub] .sw { opacity: 1 !important; }
 }
 
-/* ---------- Mundos: repuestos, llaveros y lámparas como tres líneas de la marca ---------- */
+/* ---------- Mundos: repuestos y llaveros, las dos líneas de la marca ---------- */
 .mundos { background: var(--grafito); }
 .mundos__inner { display: flex; gap: 4px; padding-top: 6px; padding-bottom: 6px; overflow-x: auto; scrollbar-width: none; }
 .mundos__inner::-webkit-scrollbar { display: none; }
@@ -211,7 +211,6 @@ a:hover { color: var(--oxido-hover); }
 .mundos a[aria-current="page"] { background: var(--hueso); color: var(--nogal); }
 .mundos .mundos__ll:hover { background: var(--oxido); color: #fff; }
 .mundos .mundos__ll:hover small { color: #fff; }
-.mundos .mundos__la:hover { background: var(--nogal); }
 @media (max-width: 380px) { .mundos a { padding: 6px 10px; font-size: .82rem; } }
 
 /* ---------- Cotizador ---------- */
