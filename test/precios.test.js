@@ -6,10 +6,10 @@ const cfg = require("../config.js");
 const P = require("../pricing.js");
 
 const CASOS = [
-  { nombre: "Engranaje PETG 18 g", material: "petg", gramos: 18, esperado: 4300 },
-  { nombre: "Pieza PLA 80 g", material: "pla", gramos: 80, esperado: 9500 },
-  { nombre: "Maceta PETG 120 g", material: "petg", gramos: 120, esperado: 14800 },
-  { nombre: "Pieza PLA 300 g", material: "pla", gramos: 300, esperado: 28800 }
+  { nombre: "Engranaje PETG 18 g", material: "petg", gramos: 18, esperado: 5500 },
+  { nombre: "Pieza PLA 80 g", material: "pla", gramos: 80, esperado: 12200 },
+  { nombre: "Maceta PETG 120 g", material: "petg", gramos: 120, esperado: 19500 },
+  { nombre: "Pieza PLA 300 g", material: "pla", gramos: 300, esperado: 37700 }
 ];
 
 let fallas = 0;
@@ -30,14 +30,23 @@ CASOS.forEach((c) => {
 
 console.log("Reglas del cotizador:");
 const urg = P.cotizarImpresion(cfg, { gramos: 80, material: "pla", cantidad: 1, urgente: true });
-check(urg.total === P.redondearCentena(9500 * 1.3), `Urgente +30%: ${P.formatoPesos(urg.total)}`);
+check(urg.total === P.redondearCentena((80 * 1.1 * 25 + 80 / 25 * 2200 + 3000) * 1.3), `Urgente +30%: ${P.formatoPesos(urg.total)}`);
 
 const tec = P.unitario(cfg, 20, "petgcf");
-check(Math.abs(tec.maquina - (20 / 18) * 1500 * 1.25) < 1e-9, "Recargo técnico +25% sobre la hora");
+check(Math.abs(tec.maquina - (20 / 18) * 2200 * 1.25) < 1e-9, "Recargo técnico +25% sobre la hora");
 
 check(P.descuentoPorCantidad(cfg, 4) === 0 && P.descuentoPorCantidad(cfg, 5) === 0.05 &&
   P.descuentoPorCantidad(cfg, 10) === 0.10 && P.descuentoPorCantidad(cfg, 50) === 0.15, "Descuentos por cantidad 5/10/50");
 check(P.cotizarImpresion(cfg, { gramos: 10, material: "pla", cantidad: 100 }).consultar, "Desde 100 unidades: a consultar");
+
+const un = P.unitario(cfg, 50, "petg").unitario;
+const imp = (n) => P.cotizarImpresion(cfg, { gramos: 50, material: "petg", cantidad: n }).impresion;
+check(Math.abs(imp(2) - un * 1.5) < 1e-6, "Oferta: la segunda unidad igual paga la mitad de la impresión");
+check(Math.abs(imp(20) - un * 20 * 0.9) < 1e-6, "Oferta y descuento por cantidad no se suman: queda el que más conviene");
+let crece = true; for (let n = 1; n < 45; n++) if (imp(n + 1) <= imp(n)) crece = false;
+check(crece, "Pedir una unidad más nunca sale menos (hasta 45)");
+const sin = P.cotizarImpresion(Object.assign({}, cfg, { SEGUNDA_UNIDAD: 0 }), { gramos: 50, material: "petg", cantidad: 2 });
+check(!sin.oferta && Math.abs(sin.impresion - un * 2) < 1e-6, "Con SEGUNDA_UNIDAD en 0 no hay oferta");
 
 const vol = P.cotizarArchivo(cfg, { volumenCm3: 10, material: "pla", relleno: 20, cantidad: 1 });
 check(Math.abs(vol.gramos - 10 * 1.24 * 0.45) < 1e-9, `Gramos desde volumen: 10 cm³ PLA 20% = ${vol.gramos.toFixed(2)} g`);
@@ -45,15 +54,15 @@ check(Math.abs(vol.gramos - 10 * 1.24 * 0.45) < 1e-9, `Gramos desde volumen: 10 
 check(P.entraEnVolumen(cfg, [256, 100, 50]) && !P.entraEnVolumen(cfg, [257, 10, 10]), "Volumen máximo 256 mm");
 
 const rel = P.cotizarRelevamiento(cfg, { nivel: "simple", material: "recomendame", cantidad: 1, urgente: false });
-check(rel.diseno.total === 15000 && rel.impresion.total === 7600,
+check(rel.diseno.total === 20000 && rel.impresion.total === 9900,
   `Relevamiento simple, 1 u.: diseño ${P.formatoPesos(rel.diseno.total)} + impresión ${P.formatoPesos(rel.impresion.total)} (50 g PETG), por separado`);
 const comp = P.cotizarRelevamiento(cfg, { nivel: "compleja", material: "pla", cantidad: 3 });
 const soloImp = P.cotizarImpresion(cfg, { gramos: cfg.GRAMOS_RELEVAMIENTO, material: "pla", cantidad: 3 });
 check(comp.impresion.total === soloImp.total, "La impresión no depende del nivel de diseño");
 const urgRel = P.cotizarRelevamiento(cfg, { nivel: "media", material: "pla", cantidad: 1, urgente: true });
-check(urgRel.diseno.total === 45500, `Urgente también en el diseño: ${P.formatoPesos(urgRel.diseno.total)}`);
+check(urgRel.diseno.total === 65000, `Urgente también en el diseño: ${P.formatoPesos(urgRel.diseno.total)}`);
 const nose = P.cotizarRelevamiento(cfg, { nivel: "nose", material: "pla", cantidad: 1 });
-check(nose.nivel === "media" && nose.diseno.base === 35000, "\"No sé\" se cotiza como media");
+check(nose.nivel === "media" && nose.diseno.base === 50000, "\"No sé\" se cotiza como media");
 const bon = P.cotizarRelevamiento(cfg, { nivel: "simple", material: "pla", cantidad: 10 });
 check(bon.diseno.bonificado && bon.diseno.total === 0, "Diseño simple bonificado desde 10 unidades");
 const noBon = P.cotizarRelevamiento(cfg, { nivel: "media", material: "pla", cantidad: 10 });

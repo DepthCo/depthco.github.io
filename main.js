@@ -68,6 +68,43 @@
     bonif.textContent = "Desde " + cfg.DISENO_BONIFICADO_DESDE + " unidades de la misma pieza, el diseño simple va bonificado.";
   }
 
+  // Oferta: la segunda unidad igual (config.js, SEGUNDA_UNIDAD). El ejemplo se calcula con el mismo cotizador
+  (function () {
+    var desc = cfg.SEGUNDA_UNIDAD || 0, P = window.DepthCoPricing, sec = document.getElementById("oferta");
+    if (!desc || !P || !sec) return;
+    function $(id) { return document.getElementById(id); }
+    var pct = Math.round(desc * 100), mitad = pct === 50;
+    var op = { gramos: cfg.GRAMOS_RELEVAMIENTO, material: cfg.MATERIAL_RECOMENDADO, cantidad: 1 };
+    var uno = P.cotizarImpresion(cfg, op).total;
+    op.cantidad = 2;
+    var dos = P.cotizarImpresion(cfg, op).total;
+    $("of-titulo").textContent = mitad ? "El segundo repuesto, a mitad de precio." : "El segundo repuesto, con " + pct + "% menos.";
+    $("of-barra").textContent = mitad ? "El segundo repuesto, a mitad de precio" : "Segundo repuesto: " + pct + "% menos";
+    $("of-barra").hidden = false;
+    var CAPAS = 12, llenas = Math.round(CAPAS * (1 - desc));
+    function pila(n) {
+      var h = "";
+      for (var i = 0; i < CAPAS; i++) h += '<i style="--n:' + i + '"' + (i < CAPAS - n ? ' class="vacia"' : "") + "></i>";
+      return '<div class="pila" aria-hidden="true">' + h + "</div>";
+    }
+    $("of-pilas").innerHTML =
+      '<div class="ofp build">' + pila(CAPAS) + "<p>El que ponés hoy</p><strong>" + pesos(uno) + "</strong></div>" +
+      '<div class="ofp ofp--dos build">' + pila(llenas) + "<p>El que guardás</p><strong>+ " + pesos(dos - uno) + "</strong></div>";
+    var ej = "Ejemplo de impresión con una pieza de " + cfg.GRAMOS_RELEVAMIENTO + " g en " + P.material(cfg, cfg.MATERIAL_RECOMENDADO).nombre + "; el primero incluye la preparación del trabajo.";
+    var regla = "Vale para dos o más piezas iguales en el mismo pedido y se descuenta de la impresión. El diseño se paga una sola vez.";
+    $("of-fina").textContent = ej + " " + regla;
+    var faq = $("faq-segunda");
+    faq.querySelector("p").textContent = "Si pedís dos o más piezas iguales juntas, la impresión de la segunda sale " + (mitad ? "la mitad" : pct + "% menos") + ". El diseño se paga una sola vez, y no se suma al descuento por cantidad: te aplicamos el que más te conviene.";
+    faq.hidden = false;
+    sec.hidden = false;
+    $("of-cta").addEventListener("click", function () {
+      ["foto-cantidad"].forEach(function (id) {
+        var inp = $(id);
+        if (inp && Number(inp.value) < 2) { inp.value = 2; inp.dispatchEvent(new Event("input", { bubbles: true })); }
+      });
+    });
+  })();
+
   // Materiales: se elige uno y se ve cuándo conviene
   var lista = document.getElementById("lista-materiales");
   if (lista) {

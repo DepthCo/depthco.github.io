@@ -69,6 +69,7 @@
       <div class="wrap mundos__inner">
         <a href="index.html" aria-current="page">Repuestos</a>
         <a href="llaveros.html" class="mundos__ll">Llaveros <small>desde <span data-prod-precio>$1.300</span></small></a>
+        <a href="#oferta" class="mundos__of" id="of-barra" hidden></a>
       </div>
     </nav>
     <div class="wrap topbar__inner">
@@ -173,6 +174,19 @@
             <p>Hasta 4 colores en una misma pieza: señalética, perillas con indicaciones, piezas de identificación.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- OFERTA: los números salen de config.js (SEGUNDA_UNIDAD). Con 0 no se muestra -->
+    <section id="oferta" class="oferta" hidden aria-labelledby="of-titulo">
+      <div class="wrap oferta__in">
+        <div>
+          <h2 id="of-titulo" class="build"></h2>
+          <p class="oferta__lead build">Si se rompió una vez, se puede volver a romper. Llevate uno para poner ahora y otro para el cajón: la próxima vez, la máquina no para.</p>
+          <a class="btn btn--claro magnetic" id="of-cta" href="#cotizador" data-tab="foto">Cotizar dos</a>
+          <p class="oferta__fina build" id="of-fina"></p>
+        </div>
+        <div class="oferta__pilas" id="of-pilas"></div>
       </div>
     </section>
 
@@ -383,6 +397,10 @@
           <details class="build">
             <summary>¿Me quedo con el archivo?</summary>
             <p>El archivo queda guardado en DepthCo, así la próxima unidad solo paga impresión. Si querés el archivo CAD (STEP) para vos, se suma un 50% del valor del diseño.</p>
+          </details>
+          <details class="build" id="faq-segunda" hidden>
+            <summary>¿Cómo es lo del segundo repuesto?</summary>
+            <p></p>
           </details>
           <details class="build">
             <summary>¿Hacen envíos?</summary>

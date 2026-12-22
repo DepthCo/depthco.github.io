@@ -188,38 +188,6 @@ input:disabled { opacity: .45; }
 .ticket__alert { background: rgba(164, 82, 47, .25); border-radius: 12px; padding: 10px 14px; font-size: .92rem; }
 .ticket__fine { font-size: .8rem; color: #B9AFA1; }
 
-.ticket__pack {
-  min-height: 48px; border-radius: 999px; border: 0; background: var(--hueso); color: var(--nogal);
-  font: 700 1rem var(--f-display); cursor: pointer; transition: background-color .15s;
-}
-.ticket__pack:hover { background: #fff; }
-
-/* ---------- Oferta ---------- */
-.oferta { background: var(--oxido); color: #fff; padding: 72px 0; position: relative; overflow: hidden; }
-.oferta::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgb(237 230 218 / .07) 0 1px, transparent 1px 9px); }
-.oferta__in { position: relative; display: grid; gap: 40px; }
-.oferta h2 { color: #fff; font-size: clamp(2.7rem, 10.5vw, 6rem); line-height: .94; letter-spacing: -.045em; max-width: 9.5ch; }
-.oferta__lead { font-size: 1.15rem; max-width: 40ch; margin: 22px 0 26px; }
-.oferta__fine { font-size: .86rem; max-width: 46ch; margin-top: 18px; color: #F6E9DF; }
-.oferta__cta .pill { min-height: 58px; padding: 14px 34px; font-size: 1.15rem; }
-.oferta__barras { display: grid; gap: 30px; align-content: center; }
-.barra p { font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
-.barra p b { font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em; }
-.barra__pista { height: clamp(58px, 9vw, 92px); }
-.barra__pista i {
-  display: block; height: 100%; width: var(--w); border-radius: 0 999px 999px 0; margin-left: calc(50% - 50vw); padding-left: calc(50vw - 50%); box-sizing: content-box;
-  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / .16) 0 2px, transparent 2px 9px) var(--nogal);
-  transform-origin: left; transition: transform 1.3s cubic-bezier(.22, 1, .36, 1);
-}
-.barra--si .barra__pista i { background: repeating-linear-gradient(to bottom, rgb(91 58 41 / .16) 0 2px, transparent 2px 9px) var(--hueso); transition-delay: .25s; }
-.espera .barra__pista i { transform: translate3d(-100%, 0, 0); }
-.barra strong { display: block; margin-top: 8px; font-family: var(--f-display); font-weight: 800; font-size: clamp(1.7rem, 5vw, 2.6rem); letter-spacing: -.03em; line-height: 1; }
-.barra:not(.barra--si) strong { color: #F3D9CB; font-weight: 700; }
-@media (min-width: 900px) {
-  .oferta { padding: 120px 0; }
-  .oferta__in { grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
-  .barra__pista i { margin-left: 0; padding-left: 0; border-radius: 999px; }
-}
 
 /* ---------- Precios por cantidad ---------- */
 .tiers { background: var(--nogal); color: var(--hueso); padding: 64px 0; }
@@ -311,7 +279,7 @@ input:disabled { opacity: .45; }
 @media (prefers-reduced-motion: reduce) {
   .motion .build.is-in, .motion .reveal.is-in, .motion .intro-in > *, .motion [data-split].is-in .wi { animation: none; }
   html { scroll-behavior: auto; }
-  .barra__pista i, .use *, .use::before { transition: none; }
+  .use *, .use::before { transition: none; }
   .pill, .pill:hover { transition: none; transform: none; }
 }
 

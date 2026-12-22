@@ -4,7 +4,7 @@
  * VALOR_HORA: $ por hora de máquina · RECARGO_TECNICO: recargo sobre la hora en materiales técnicos (0.25 = 25%)
  * CARGO_PREPARACION: $ fijo por trabajo · MERMA: 1.10 = +10% de material · PRECIO_MINIMO: $ por pedido
  * RECARGO_URGENTE: 0.30 = +30% · FACTOR_RELLENO: fracción de material según relleno
- * DESCUENTO_CANTIDAD: descuento desde X unidades · CANTIDAD_CONSULTAR: desde acá se pide consultar
+ * SEGUNDA_UNIDAD: descuento en la segunda unidad igual (0.5 = a mitad de precio; 0 = sin oferta) · DESCUENTO_CANTIDAD: descuento desde X unidades · CANTIDAD_CONSULTAR: desde acá se pide consultar
  * MATERIALES: densidad (g/cm³), costoKg ($), velocidad (g/h, se calibra contra el slicer)
  * NIVELES_DISENO: precio "desde" del diseño por nivel · GRAMOS_RELEVAMIENTO: gramos por unidad sin archivo
  */
@@ -16,9 +16,9 @@ var DEPTHCO_CONFIG = {
     256,
     256
   ],
-  "VALOR_HORA": 1500,
+  "VALOR_HORA": 2200,
   "RECARGO_TECNICO": 0.25,
-  "CARGO_PREPARACION": 2500,
+  "CARGO_PREPARACION": 3000,
   "MERMA": 1.1,
   "PRECIO_MINIMO": 5000,
   "RECARGO_URGENTE": 0.3,
@@ -43,6 +43,7 @@ var DEPTHCO_CONFIG = {
       "desc": 0.15
     }
   ],
+  "SEGUNDA_UNIDAD": 0.5,
   "CANTIDAD_CONSULTAR": 100,
   "MATERIALES": [
     {
@@ -70,7 +71,7 @@ var DEPTHCO_CONFIG = {
       "nombre": "ABS",
       "grupo": "Estándar",
       "densidad": 1.04,
-      "costoKg": 25000,
+      "costoKg": 28000,
       "velocidad": 20,
       "uso": "Temperatura, carcasas, piezas de motor.",
       "cuando": "Cuando la pieza trabaja con calor moderado, cerca de un motor o al sol."
@@ -90,7 +91,7 @@ var DEPTHCO_CONFIG = {
       "nombre": "TPU 95A",
       "grupo": "Estándar",
       "densidad": 1.21,
-      "costoKg": 30000,
+      "costoKg": 45000,
       "velocidad": 8,
       "uso": "Flexibles: juntas, topes, fundas.",
       "cuando": "Cuando la pieza tiene que doblarse, amortiguar o sellar."
@@ -110,7 +111,7 @@ var DEPTHCO_CONFIG = {
       "nombre": "PETG-CF",
       "grupo": "Técnico",
       "densidad": 1.29,
-      "costoKg": 35000,
+      "costoKg": 38000,
       "velocidad": 18,
       "uso": "Engranajes, soportes estructurales.",
       "cuando": "Piezas estructurales que necesitan más rigidez que el PETG común."
@@ -130,7 +131,7 @@ var DEPTHCO_CONFIG = {
       "nombre": "PA-CF",
       "grupo": "Técnico",
       "densidad": 1.2,
-      "costoKg": 95000,
+      "costoKg": 110000,
       "velocidad": 15,
       "uso": "Máxima rigidez y resistencia térmica.",
       "cuando": "La pieza más exigida: rigidez y temperatura cercanas a una pieza de aluminio liviana."
@@ -145,18 +146,18 @@ var DEPTHCO_CONFIG = {
     "Azul",
     "A definir"
   ],
-  "VALOR_HORA_DISENO": 10000,
+  "VALOR_HORA_DISENO": 15000,
   "NIVELES_DISENO": {
     "simple": {
       "nombre": "Simple",
-      "desde": 15000,
+      "desde": 20000,
       "horas": "1–2 h",
       "plazo": "3–5 días hábiles",
       "ejemplos": "bujes, separadores, tapas, perillas, clips, soportes planos"
     },
     "media": {
       "nombre": "Media",
-      "desde": 35000,
+      "desde": 50000,
       "horas": "3–4 h",
       "plazo": "5–7 días hábiles",
       "ejemplos": "engranajes, piezas con encastres o roscas, carcasas chicas",
@@ -164,7 +165,7 @@ var DEPTHCO_CONFIG = {
     },
     "compleja": {
       "nombre": "Compleja",
-      "desde": 60000,
+      "desde": 90000,
       "horas": "6+ h",
       "plazo": "a convenir",
       "ejemplos": "curvas orgánicas, ensambles de varias piezas, ingeniería inversa fina",

@@ -86,6 +86,7 @@ function actualizar() {
       li("Volumen de la pieza", `${mm(pieza.volumenCm3)} cm³`)
     ];
     if (r.descuento) filas.push(li("Descuento por cantidad", `${Math.round(r.descuento * 100)}%`));
+    if (r.oferta && !r.aplicaMinimo && !r.consultar) filas.push(li(`Segunda unidad al ${Math.round((1 - cfg.SEGUNDA_UNIDAD) * 100)}%`, `−${P.formatoPesos(P.redondearCentena(r.oferta * (urgente ? 1 + cfg.RECARGO_URGENTE : 1)))}`));
     if (urgente) filas.push(li("Urgente", `+${Math.round(cfg.RECARGO_URGENTE * 100)}%`));
     if (r.aplicaMinimo && !r.consultar) filas.push(li("Pedido mínimo", P.formatoPesos(cfg.PRECIO_MINIMO)));
     el.desglose.innerHTML = filas.join("");

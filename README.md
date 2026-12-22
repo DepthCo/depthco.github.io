@@ -24,6 +24,7 @@ HTML + CSS + JS sin frameworks ni build step. Todo el cálculo corre en el naveg
 | Precio mínimo por pedido | `PRECIO_MINIMO` |
 | Recargo urgente | `RECARGO_URGENTE` |
 | Relleno → fracción de material | `FACTOR_RELLENO` |
+| Oferta: descuento en la segunda unidad igual (0 = sin oferta) | `SEGUNDA_UNIDAD` |
 | Descuentos por cantidad | `DESCUENTO_CANTIDAD` |
 | Cantidad desde la que se pide consultar | `CANTIDAD_CONSULTAR` |
 | Materiales: densidad, costo por kg, velocidad (g/h), textos | `MATERIALES` |

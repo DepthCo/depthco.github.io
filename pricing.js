@@ -43,6 +43,13 @@ var DepthCoPricing = (function () {
     var u = unitario(cfg, opts.gramos, opts.material);
     var desc = descuentoPorCantidad(cfg, cantidad);
     var impresion = u.unitario * cantidad * (1 - desc);
+    // Oferta: la segunda unidad igual paga menos. No se suma al descuento por cantidad: queda la que más conviene.
+    var oferta = 0, segunda = cfg.SEGUNDA_UNIDAD || 0;
+    if (cantidad >= 2 && segunda && u.unitario * (cantidad - segunda) < impresion) {
+      oferta = u.unitario * segunda;
+      impresion = u.unitario * cantidad - oferta;
+      desc = 0;
+    }
     var subtotal = impresion + cfg.CARGO_PREPARACION;
     if (opts.urgente) subtotal *= 1 + cfg.RECARGO_URGENTE;
     var aplicaMinimo = subtotal < cfg.PRECIO_MINIMO;
@@ -53,6 +60,7 @@ var DepthCoPricing = (function () {
       horas: u.horas,
       unitarioImpresion: u.unitario,
       descuento: desc,
+      oferta: oferta,
       impresion: impresion,
       subtotal: subtotal,
       subtotalRedondeado: redondearCentena(subtotal),

@@ -101,7 +101,7 @@
       " * VALOR_HORA: $ por hora de máquina · RECARGO_TECNICO: recargo sobre la hora en materiales técnicos (0.25 = 25%)\n" +
       " * CARGO_PREPARACION: $ fijo por trabajo · MERMA: 1.10 = +10% de material · PRECIO_MINIMO: $ por pedido\n" +
       " * RECARGO_URGENTE: 0.30 = +30% · FACTOR_RELLENO: fracción de material según relleno\n" +
-      " * DESCUENTO_CANTIDAD: descuento desde X unidades · CANTIDAD_CONSULTAR: desde acá se pide consultar\n" +
+      " * SEGUNDA_UNIDAD: descuento en la segunda unidad igual (0.5 = a mitad de precio; 0 = sin oferta) · DESCUENTO_CANTIDAD: descuento desde X unidades · CANTIDAD_CONSULTAR: desde acá se pide consultar\n" +
       " * MATERIALES: densidad (g/cm³), costoKg ($), velocidad (g/h, se calibra contra el slicer)\n" +
       " * NIVELES_DISENO: precio \"desde\" del diseño por nivel · GRAMOS_RELEVAMIENTO: gramos por unidad sin archivo\n */\n" +
       "var DEPTHCO_CONFIG = " + JSON.stringify(cfg, null, 2) + ";\n\n" +
@@ -258,6 +258,9 @@
       campo("Merma de material", c + ".MERMA", "merma", { unidad: "%" }) +
       campo("Desde cuántas unidades se pide consultar", c + ".CANTIDAD_CONSULTAR", "num") +
       campo("Gramos por unidad (cotización por foto)", c + ".GRAMOS_RELEVAMIENTO", "num", { unidad: "g" }) + '</div>') +
+    card("Oferta: la segunda unidad",
+      '<div class="fila">' + campo("Descuento en la segunda unidad igual", c + ".SEGUNDA_UNIDAD", "pct", { unidad: "%" }) + '</div>',
+      "Se descuenta de la impresión, no del diseño. Con 0 % la oferta desaparece de la página.") +
     card("Descuentos por cantidad",
       lista(c + ".DESCUENTO_CANTIDAD", function (b) {
         return '<div class="fila">' + campo("Desde (unidades)", b + ".desde", "num", { ancho: "s" }) + campo("Descuento", b + ".desc", "pct", { unidad: "%", ancho: "s" }) + '</div>';

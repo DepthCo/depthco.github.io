@@ -119,6 +119,7 @@
 
     var filas = [];
     if (imp.descuento && !imp.consultar) filas.push(li("Descuento por cantidad", Math.round(imp.descuento * 100) + "% en impresión"));
+    if (imp.oferta && !imp.aplicaMinimo && !imp.consultar) filas.push(li("Segunda unidad al " + Math.round((1 - cfg.SEGUNDA_UNIDAD) * 100) + "%", "−" + P.formatoPesos(P.redondearCentena(imp.oferta * (urgente ? 1 + cfg.RECARGO_URGENTE : 1)))));
     if (urgente) filas.push(li("Urgente", "+" + Math.round(cfg.RECARGO_URGENTE * 100) + "% en cada módulo"));
     if (imp.aplicaMinimo && !imp.consultar) filas.push(li("Impresión: pedido mínimo", P.formatoPesos(cfg.PRECIO_MINIMO)));
     filas.push(li("Plazo", nivelCfg.plazo));

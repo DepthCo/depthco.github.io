@@ -46,7 +46,7 @@ Paleta "Óxido — marrón industrial" (definir como variables CSS en :root; aju
 - Movimiento en `motion.js` (sin librerías). TODO entra de ARRIBA HACIA ABAJO, solo opacity/transform (nada de clip-path en bloques grandes ni backdrop-filter), respetar prefers-reduced-motion. El contenido siempre visible en reposo.
 - Película de llaveros (dic-2026, `peliculas/llaveros-*.mp4`, misma mecánica): la pesa rusa de Nitro Gym, el llavero real del dueño, tan realista que parezca foto. Terminado en una mesa con llaves, se imprime capa por capa, aparecen los colores, primer plano y piso de gimnasio con mancuerna. Es un render y se aclara en pantalla. Texturas y luces: Poly Haven (CC0).
 - Llaveros: marketing con el precio MÁS BAJO primero ("desde $X c/u comprando N o más") en el hero, en la portada y en la tabla de precios (ordenada del más barato al más caro, con "Mejor precio").
-- Oferta de llaveros (sección `#oferta` y botón "Pasar a N"): sale sola de los tramos de `data/catalogo.json`; no agregar descuentos ni vencimientos que el dueño no haya dado.
+- Oferta de repuestos (dic-2026, sección `#oferta` de la portada): "El segundo repuesto, a mitad de precio" (`SEGUNDA_UNIDAD` en config.js, editable en el panel). Se descuenta de la impresión de la segunda unidad igual; no se suma al descuento por cantidad. Sin vencimientos inventados. La oferta de packs de llaveros se descartó: no volver a ponerla.
 - Logo: "Co anidado" (símbolo C con la o adentro + "Depth"), en color de la paleta, nunca en blanco y negro. Archivo en /img/logo.svg (o .png). Si todavía no está, dejar un placeholder de texto "DepthCo" en nogal y un TODO.
 - Tipografía: sans geométrica para títulos (Space Grotesk) + Inter para texto. Números de precio grandes, en óxido.
 - Minimalista, industrial, cálido. Nada que parezca juguete o gimmick. Sin emojis. Fotos reales de piezas sobre fondo neutro.
@@ -66,32 +66,33 @@ Paleta "Óxido — marrón industrial" (definir como variables CSS en :root; aju
   - Si la pieza excede ese volumen en cualquier eje (probando las 3 orientaciones), mostrar:
     "Tu pieza supera 256 mm: la imprimimos en partes. Escribinos para cotizarla." y ocultar el precio.
 
-## Materiales (precios de referencia oct-2026, ARS por kg, mercado argentino)
+## Materiales (precios de referencia dic-2026, ARS por kg, mercado argentino)
 | id | Material | Grupo | Densidad (g/cm³) | Costo kg (ARS) | Velocidad (g/h) | Uso típico |
 |---|---|---|---|---|---|---|
 | pla    | PLA       | Estándar | 1.24 | 25000 | 25 | piezas generales, prototipos |
 | petg   | PETG      | Estándar | 1.27 | 25000 | 20 | piezas mecánicas, resistencia a impacto |
-| abs    | ABS       | Estándar | 1.04 | 25000 | 20 | temperatura, carcasas, piezas de motor |
+| abs    | ABS       | Estándar | 1.04 | 28000 | 20 | temperatura, carcasas, piezas de motor |
 | asa    | ASA       | Estándar | 1.07 | 30000 | 20 | exterior, resistencia UV |
-| tpu    | TPU 95A   | Estándar | 1.21 | 30000 | 8  | flexibles: juntas, topes, fundas |
+| tpu    | TPU 95A   | Estándar | 1.21 | 45000 | 8  | flexibles: juntas, topes, fundas |
 | placf  | PLA-CF    | Técnico  | 1.30 | 42000 | 20 | piezas rígidas con acabado técnico mate |
-| petgcf | PETG-CF   | Técnico  | 1.29 | 35000 | 18 | engranajes, soportes estructurales |
+| petgcf | PETG-CF   | Técnico  | 1.29 | 38000 | 18 | engranajes, soportes estructurales |
 | pa6    | Nylon PA6 | Técnico  | 1.14 | 50000 | 15 | engranajes, bujes, desgaste |
-| pacf   | PA-CF     | Técnico  | 1.20 | 95000 | 15 | máxima rigidez y resistencia térmica |
+| pacf   | PA-CF     | Técnico  | 1.20 | 110000 | 15 | máxima rigidez y resistencia térmica |
 
 - Velocidad (g/h) = estimación inicial para la CC2 con perfil estándar. Se calibra comparando contra el slicer (ver "Calibración").
 - Mostrar los materiales agrupados (Estándar / Técnicos) con una línea de "cuándo conviene".
 
 ## Fórmula de precio (config.js)
 ```js
-VALOR_HORA        = 1500   // ARS por hora de máquina (CC2, gama media-pro)
+VALOR_HORA        = 2200   // ARS por hora de máquina (CC2, gama media-pro)
 RECARGO_TECNICO   = 0.25   // +25% sobre la hora para materiales del grupo Técnico
-CARGO_PREPARACION = 2500   // ARS fijo por trabajo (no por unidad): revisión de archivo, slicing, setup, retiro de soportes
+CARGO_PREPARACION = 3000   // ARS fijo por trabajo (no por unidad): revisión de archivo, slicing, setup, retiro de soportes
 MERMA             = 1.10   // +10% material por purgas, soportes y fallas
 PRECIO_MINIMO     = 5000   // ARS por pedido
 RECARGO_URGENTE   = 0.30   // +30% si el cliente marca "Urgente (menos de 48 h)"
 FACTOR_RELLENO    = { 15: 0.40, 20: 0.45, 40: 0.60, 100: 1.00 } // fracción del volumen sólido, aprox
 DESCUENTO_CANTIDAD = [ {desde: 5, desc: 0.05}, {desde: 10, desc: 0.10}, {desde: 50, desc: 0.15} ]
+SEGUNDA_UNIDAD    = 0.5    // oferta: la segunda unidad igual paga la mitad de la impresión (0 = sin oferta)
 CANTIDAD_CONSULTAR = 100   // desde 100 unidades: "Escribinos para precio por volumen"
 ```
 Cálculo por unidad:
@@ -110,10 +111,10 @@ Total:
 - Mostrar siempre: "Precio estimado. Confirmamos el valor final al revisar el archivo."
 
 Chequeo contra el mercado (referencias de talleres argentinos 2026), la fórmula debe dar aprox:
-- Engranaje PETG 18 g → ~$4.300 (mercado $3.500–5.500)
-- Pieza PLA 80 g → ~$9.500 (mercado $7.000–20.000)
-- Maceta PETG 120 g → ~$14.800 (mercado $14.000–22.000)
-- Pieza PLA 300 g → ~$28.800 (mercado $25.000–60.000)
+- Engranaje PETG 18 g → ~$5.500 (mercado $3.500–5.500)
+- Pieza PLA 80 g → ~$12.200 (mercado $7.000–20.000)
+- Maceta PETG 120 g → ~$19.500 (mercado $14.000–22.000)
+- Pieza PLA 300 g → ~$37.700 (mercado $25.000–60.000)
 Posicionamiento: rango medio del mercado. Competitivo para B2B sin regalar el trabajo.
 
 ## Repuestos a medida (el cliente NO tiene archivo) — SERVICIO PRINCIPAL
@@ -127,11 +128,11 @@ Precio = DISEÑO (se cobra una sola vez) + IMPRESIÓN (fórmula de arriba, por u
 - Urgente aplica a cada módulo. PRECIO_MINIMO y CARGO_PREPARACION solo a la impresión.
 
 ```js
-VALOR_HORA_DISENO = 10000  // ARS por hora de modelado CAD (precio de lanzamiento)
+VALOR_HORA_DISENO = 15000  // ARS por hora de modelado CAD
 NIVELES_DISENO = {
-  simple:   { desde: 15000, horas: "1–2 h", ejemplos: "bujes, separadores, tapas, perillas, clips, soportes planos" },
-  media:    { desde: 35000, horas: "3–4 h", ejemplos: "engranajes, piezas con encastres o roscas, carcasas chicas", incluye: "1 prueba de encaje" },
-  compleja: { desde: 60000, horas: "6+ h",  ejemplos: "curvas orgánicas, ensambles de varias piezas, ingeniería inversa fina", nota: "presupuesto cerrado tras ver la pieza" }
+  simple:   { desde: 20000, horas: "1–2 h", ejemplos: "bujes, separadores, tapas, perillas, clips, soportes planos" },
+  media:    { desde: 50000, horas: "3–4 h", ejemplos: "engranajes, piezas con encastres o roscas, carcasas chicas", incluye: "1 prueba de encaje" },
+  compleja: { desde: 90000, horas: "6+ h",  ejemplos: "curvas orgánicas, ensambles de varias piezas, ingeniería inversa fina", nota: "presupuesto cerrado tras ver la pieza" }
 }
 DISENO_BONIFICADO_DESDE = 10 // si piden 10+ unidades de la misma pieza, el diseño simple va bonificado (gratis)
 PRUEBA_ENCAJE_EXTRA = 0.5  // cada prueba adicional: 50% del costo de impresión de esa pieza
