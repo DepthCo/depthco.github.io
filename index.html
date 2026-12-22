@@ -89,7 +89,7 @@
   </header>
 
   <main id="main">
-    <!-- 1. PORTADA + CÓMO TRABAJAMOS: una sola escena 3D que avanza con el scroll (portada.js) -->
+    <!-- 1. PORTADA + CÓMO TRABAJAMOS: una secuencia de renders que avanza con el scroll (portada.js) -->
     <div class="relato">
       <section id="inicio" class="hero" data-hero>
         <div class="wrap hero__inner">
@@ -101,7 +101,8 @@
           </div>
           <p class="hero__instant hero-in"><strong>Precio al instante.</strong> Mientras otros responden "a convenir", acá lo ves ahora.</p>
         </div>
-        <img class="hero__quieto" src="img/simbolo.svg" alt="" width="456" height="516">
+        <img class="hero__quieto" src="secuencia/g/032.webp" alt="Tapa plástica negra de una Ford EcoSport, modelada en 3D" width="960" height="960" loading="lazy">
+        <p class="hero__pie hero-in"><span>Tapa de una Ford EcoSport que modelamos desde fotos. Render 3D.</span></p>
       </section>
 
       <section class="escena" aria-label="Cómo trabajamos">
@@ -111,9 +112,9 @@
         <canvas id="escena-3d" aria-hidden="true"></canvas>
         <div class="visor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <svg class="cotas" aria-hidden="true"><line/><line/><line/></svg>
-        <span class="cota" aria-hidden="true">Ø 43,8 mm · 20 dientes</span>
-        <span class="cota" aria-hidden="true">Alto 10,4 mm</span>
-        <span class="cota" aria-hidden="true">Eje Ø 7 mm</span>
+        <span class="cota" aria-hidden="true">51 mm</span>
+        <span class="cota" aria-hidden="true">44 mm</span>
+        <span class="cota" aria-hidden="true">7 encastres</span>
         <div class="wrap escena__inner">
           <h2 class="escena__titulo">Capa por capa, de la foto al repuesto</h2>
           <ol class="pasos">
@@ -128,11 +129,11 @@
             <li class="paso">
               <h3>Prueba de encaje</h3>
               <p>Imprimimos una muestra para verificar que calce en su lugar. Está incluida en las piezas de nivel medio.</p>
-              <p class="paso__capa" aria-hidden="true">Capa <span data-capa>0 de 35</span></p>
+              <p class="paso__capa" aria-hidden="true">Capa <span data-capa>0 de 196</span></p>
             </li>
             <li class="paso">
               <h3>Repuesto final</h3>
-              <p>Lo fabricamos en el material definitivo y tu máquina vuelve a andar. El archivo queda guardado para la próxima.</p>
+              <p>Lo fabricamos en el material definitivo y, si hace falta la del otro lado, la espejamos. El archivo queda guardado para la próxima.</p>
               <a class="btn btn--primary" href="#cotizador" data-tab="foto">Ver cuánto sale</a>
             </li>
           </ol>
@@ -452,7 +453,7 @@
   <script src="pricing.js"></script>
   <script src="catalogo-datos.js"></script>
   <script src="main.js"></script>
-  <script type="module" src="portada.js"></script>
+  <script src="portada.js"></script>
   <script src="cotizador-foto.js"></script>
   <script type="module" src="cotizador-archivo.js"></script>
 </body>

@@ -34,9 +34,11 @@ Paleta "Óxido — marrón industrial" (definir como variables CSS en :root; aju
 ```
 - Marrón (nogal/óxido) es el color protagonista de la marca. Usar hueso como fondo general y alternar secciones en nogal o grafito para dar ritmo.
 - Motivo gráfico "capa por capa": líneas horizontales finas y paralelas (como capas de impresión) en fondos sutiles, bandas y en el hover de tarjetas.
-- Portada (dic-2026): escena 3D en `portada.js` (three.js). Un engranaje de ejemplo se imprime capa por capa en el hero y, con el scroll, cuenta los 4 pasos: se rompe (fotos), se escanea y queda el plano con cotas (relevamiento), se imprime (prueba) y engrana girando (repuesto final). Fondos: hueso, nogal, grafito, hueso. Es una pieza explicativa, no una foto de producto.
-  - Todo sale de un número `u` de 0 a 5 (ver comentario en portada.js). En la consola, `DepthCoEscena.ver(2.4)` muestra un momento puntual.
-  - Sin WebGL o con movimiento reducido no se pone la clase `.con3d`: hero quieto con el símbolo y pasos como lista. Mantener esa versión andando.
+- Portada (dic-2026): la tapa de una Ford EcoSport (pieza real modelada por DepthCo desde fotos) cuenta los 4 pasos con el scroll: fotos con moneda y regla, relevamiento (la pieza pasa a líneas de medición con cotas), impresión en óxido y pieza final con su espejada. Fondos: hueso, nogal, grafito, hueso.
+  - Son renders hechos antes (Blender, trazado de rayos) en `secuencia/g` (compu, 158 cuadros de 960 px) y `secuencia/c` (celular, la mitad de los cuadros, 640 px). `portada.js` los pasa según un número `u` de 0 a 5. Sin three.js en la portada.
+  - Es un render y se aclara en pantalla. No decir que está probada en el auto hasta que se pruebe.
+  - Si se cambian los cuadros, las cotas dependen de la cámara: `CAMARA` y `MEDIDAS` en portada.js.
+  - Con movimiento reducido no se pone la clase `.con3d`: hero quieto con una imagen y pasos como lista. Mantener esa versión andando.
 - Resto de la página: intro con el símbolo (solo la primera visita de la sesión), sin banda en movimiento (era copia), títulos `[data-split]` palabra por palabra, párrafo `[data-scrub]` que se enciende, `.magnetic`, `[data-nav]` (menú que se oculta al bajar) y `[data-capas]` (el símbolo del cierre se arma en capas). Llaveros y lámparas protagonizan desde la barra superior "Repuestos · Llaveros (desde $X) · Lámparas" (.mundos), igual que en sus páginas; sin sección de productos en la portada.
 - Movimiento en `motion.js` (sin librerías). TODO entra de ARRIBA HACIA ABAJO, solo opacity/transform (nada de clip-path en bloques grandes ni backdrop-filter), respetar prefers-reduced-motion. El contenido siempre visible en reposo.
 - Llaveros: marketing con el precio MÁS BAJO primero ("desde $X c/u comprando N o más") en el hero, en la portada y en la tabla de precios (ordenada del más barato al más caro, con "Mejor precio").

@@ -24,10 +24,8 @@
   var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reducido) html.classList.add("motion");
 
-  // Portada en 3D (portada.js): solo si hay WebGL. Se decide acá para que la página no salte al cargar.
-  if (!reducido && html.hasAttribute("data-splash")) {
-    try { if (document.createElement("canvas").getContext("webgl2")) html.classList.add("con3d"); } catch (e) { /* sin 3D */ }
-  }
+  // Portada animada (portada.js). Se decide acá para que la página no salte al cargar.
+  if (!reducido && html.hasAttribute("data-splash") && window.createImageBitmap && window.ResizeObserver) html.classList.add("con3d");
 
   // Intro: solo en la portada, la primera vez de la sesión
   if (!reducido && html.hasAttribute("data-splash")) {

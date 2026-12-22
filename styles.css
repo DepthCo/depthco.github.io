@@ -436,7 +436,7 @@ select:focus, input:focus { border-color: var(--oxido); outline: none; box-shado
 
 
 /* ---------- Portada: hero + cómo trabajamos ----------
-   Sin .con3d (sin WebGL o con movimiento reducido): hero común y los pasos como lista sobre grafito.
+   Sin .con3d (con movimiento reducido): hero común con imagen fija y los pasos como lista sobre grafito.
    Con .con3d: la escena queda fija detrás del hero y los 4 pasos avanzan con el scroll (portada.js). */
 .hero { position: relative; padding: 48px 0 64px; }
 .hero__inner { position: relative; }
@@ -445,12 +445,14 @@ select:focus, input:focus { border-color: var(--oxido); outline: none; box-shado
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__instant { margin: 22px 0 0; max-width: 46ch; font-size: .95rem; color: #55504a; }
 .hero__instant strong { color: var(--oxido-hover); }
-.hero__quieto { width: min(60vw, 240px); height: auto; margin: 40px auto 0; }
+.hero__quieto { width: min(92vw, 480px); height: auto; margin: 0 auto -32px; }
+.hero__pie { padding: 0 var(--gutter); margin: 0; font-size: .85rem; color: var(--texto-2); }
 @media (min-width: 900px) {
   .hero { padding: 96px 0 120px; }
   .hero__inner > * { max-width: 600px; }
   .hero .hero__lead { max-width: 40ch; }
-  .hero__quieto { position: absolute; right: max(6vw, calc(50vw - 560px)); top: 50%; width: min(28vw, 380px); margin: 0; transform: translateY(-50%); }
+  .hero__quieto { position: absolute; right: max(2vw, calc(50vw - 640px)); top: 50%; width: min(44vw, 620px); margin: 0; transform: translateY(-50%); }
+  .hero__pie { position: absolute; right: max(24px, calc(50vw - 584px)); bottom: 28px; padding: 0 84px 0 0; }
 }
 .escena { background: var(--grafito); color: var(--hueso); padding: 72px 0; }
 .escena h2, .escena h3 { color: inherit; }
@@ -464,7 +466,7 @@ select:focus, input:focus { border-color: var(--oxido); outline: none; box-shado
 
 .con3d .hero__quieto { display: none; }
 .con3d .relato { --barra: 107px; display: grid; position: relative; height: 760vh; height: 760lvh; }
-/* opacity .999: con la barra opaca encima, Chromium recorta el borde de abajo del canvas */
+/* opacity .999: con la barra opaca encima, Chromium recortaba el borde de abajo del canvas */
 .con3d .topbar { position: fixed; left: 0; right: 0; opacity: .999; }
 .con3d .relato > * { grid-area: 1 / 1; }
 .con3d .hero { z-index: 2; align-self: start; min-height: 100vh; min-height: 100svh; padding: calc(var(--barra) + 24px) 0 40px; pointer-events: none; }
@@ -511,6 +513,7 @@ select:focus, input:focus { border-color: var(--oxido); outline: none; box-shado
   .con3d .hero__actions { gap: 8px; }
   .con3d .hero__actions .btn { padding: 10px 14px; font-size: .95rem; }
   .con3d .hero__instant { display: none; }
+  .con3d .hero__pie { position: absolute; left: var(--gutter); right: 84px; bottom: 14px; padding: 0; font-size: .8rem; }
 }
 @media (min-width: 600px) and (max-width: 899px) { .hero h1 { font-size: 7.4vw; } .con3d .hero__lead { font-size: 1.2rem; } }
 @media (max-width: 899px) and (max-height: 700px) {
@@ -521,14 +524,13 @@ select:focus, input:focus { border-color: var(--oxido); outline: none; box-shado
 @media (max-width: 379px) { .con3d .hero__actions .btn { padding: 8px 10px; font-size: .88rem; } }
 
 /* Encuadre de cámara (paso 1) y cotas (paso 2) */
-.con3d .visor { display: block; position: absolute; opacity: 0; width: min(46vw, 640px); aspect-ratio: 1.15; left: 69%; top: 51%; transform: translate(-50%, -50%); }
+.con3d .visor { display: block; position: absolute; opacity: 0; width: min(46vw, 640px); aspect-ratio: 1.06; left: 69%; top: 51%; transform: translate(-50%, -50%); }
 .visor i { position: absolute; width: 34px; height: 34px; border: solid var(--oxido); border-width: 3px 0 0 3px; }
 .visor i:nth-child(2) { right: 0; transform: rotate(90deg); }
 .visor i:nth-child(3) { right: 0; bottom: 0; transform: rotate(180deg); }
 .visor i:nth-child(4) { bottom: 0; transform: rotate(270deg); }
 .visor::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .5s; }
 .visor.disparo::after { opacity: .6; transition-duration: 0s; }
-@media (max-width: 899px) { .con3d .visor { width: 88vw; left: 50%; top: 36%; } }
 .con3d .cotas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 .cotas line { stroke: #F0A27A; stroke-width: 1.5; opacity: 0; }
 .con3d .cota {
