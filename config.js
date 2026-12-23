@@ -187,6 +187,10 @@ var DEPTHCO_CONFIG = {
     {
       "id": "tocadiscos",
       "desde": "2026-12-28"
+    },
+    {
+      "id": "aspiradora",
+      "desde": "2027-01-04"
     }
   ]
 };

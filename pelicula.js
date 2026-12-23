@@ -281,7 +281,7 @@
     if (Math.abs(falta) > 1.6) paso = falta * 0.12;
     if (Math.abs(falta) > 0.0005) { pos += paso; sentido = falta > 0 ? 1 : -1; } else pos = m;
     escribir(pos);
-    const vel = Math.abs(paso) / dt;
+    const vel = pos === m ? 0 : Math.abs(paso) / dt;   // al llegar, un solo cuadro nítido (si no, podía quedar la mezcla de dos)
     const listo = idx && (deco || video) ? cuadro(cuadroDe(pos), 1 - lim(vel / 0.12)) : false;
     if (pos !== m || !listo) requestAnimationFrame(bucle); else andando = false;
   }

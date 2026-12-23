@@ -28,6 +28,14 @@ var DepthCoPortadas = {
       sombra: 0.5,
       alt: "Tocadiscos con la bisagra de la tapa partida",
       final: "Y el disco vuelve a girar"
+    },
+    aspiradora: {
+      nombre: "Aspiradora",
+      peli: "peliculas/aspiradora", tramos: "0,72,120,168,216,311", fondo: "#c8bfb2",
+      piso: "0 B7A896,2.05 B0A18F,2.25 352F28,2.8 3B332A,3.1 55442F,3.92 55442F,4.03 5C4B38,4.22 A39483,5 B7A896",
+      sombra: 0.5,
+      alt: "Aspiradora de taller con la traba de la tapa partida",
+      final: "Y vuelve a aspirar"
     }
   },
 
