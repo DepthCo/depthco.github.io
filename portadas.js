@@ -36,6 +36,14 @@ var DepthCoPortadas = {
       sombra: 0.5,
       alt: "Aspiradora de taller con la traba de la tapa partida",
       final: "Y vuelve a aspirar"
+    },
+    avion: {
+      nombre: "Avión",
+      peli: "peliculas/avion", tramos: "0,72,120,168,216,311", fondo: "#cdbcab",
+      piso: "0 C6B4A5,.5 B8A493,1.6 B6A18F,1.96 C0AE9D,2.08 907963,2.29 3C3228,2.83 3E3429,3 322618,3.33 473625,3.96 423322,4.03 836E5B,4.13 B6A290,4.3 C6B4A4,5 C8B7A9",
+      sombra: 0.5,
+      alt: "Avión de papel hecho de plástico con un ala partida",
+      final: "Y vuelve a volar"
     }
   },
 

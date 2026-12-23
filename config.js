@@ -191,6 +191,10 @@ var DEPTHCO_CONFIG = {
     {
       "id": "aspiradora",
       "desde": "2027-01-04"
+    },
+    {
+      "id": "avion",
+      "desde": "2027-01-11"
     }
   ]
 };
