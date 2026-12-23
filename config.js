@@ -7,6 +7,7 @@
  * SEGUNDA_UNIDAD: descuento en la segunda unidad igual (0.5 = a mitad de precio; 0 = sin oferta) · DESCUENTO_CANTIDAD: descuento desde X unidades · CANTIDAD_CONSULTAR: desde acá se pide consultar
  * MATERIALES: densidad (g/cm³), costoKg ($), velocidad (g/h, se calibra contra el slicer)
  * NIVELES_DISENO: precio "desde" del diseño por nivel · GRAMOS_RELEVAMIENTO: gramos por unidad sin archivo
+ * PORTADAS: desde qué día entra cada portada ("" = apagada) · PORTADA_ROTA_DIAS: cada cuántos días cambia (portadas.js)
  */
 var DEPTHCO_CONFIG = {
   "WHATSAPP": "541161191201",
@@ -176,7 +177,18 @@ var DEPTHCO_CONFIG = {
   "PRUEBA_ENCAJE_EXTRA": 0.5,
   "ARCHIVO_STEP_CLIENTE": 0.5,
   "GRAMOS_RELEVAMIENTO": 50,
-  "MATERIAL_RECOMENDADO": "petg"
+  "MATERIAL_RECOMENDADO": "petg",
+  "PORTADA_ROTA_DIAS": 7,
+  "PORTADAS": [
+    {
+      "id": "torno",
+      "desde": "2026-12-22"
+    },
+    {
+      "id": "tocadiscos",
+      "desde": "2026-12-28"
+    }
+  ]
 };
 
 if (typeof module !== "undefined") module.exports = DEPTHCO_CONFIG;

@@ -41,10 +41,13 @@ Paleta "Óxido — marrón industrial" (definir como variables CSS en :root; aju
   - `data-tramos` dice en qué cuadro empieza cada paso; `data-piso`, el color del fondo en cada momento (celular); `data-desde`/`data-hasta`, cuándo se ve cada texto.
   - Con movimiento reducido o ahorro de datos no se pone la clase `.con-peli`: imagen quieta y pasos como lista. Mantener esa versión andando.
   - Descartados por el dueño: engranaje, tapa de EcoSport, rodete, perilla de cocina, cinta transportadora, motor, brazo robot.
+- Portadas que rotan (`portadas.js`, dic-2026): el torno, el tocadiscos y las de los próximos reels. Todas cuentan la misma historia en los mismos tramos (se rompió una pieza de plástico, moneda y regla, relevado, impresión en óxido, vuelve a andar). La de un reel entra unos días después de publicarlo, nunca el mismo día. Fechas en `config.js` (`PORTADAS`, `PORTADA_ROTA_DIAS`), editables en el panel. index.html lleva escrita la del torno, que es la de respaldo.
+  - Tocadiscos (`peliculas/tocadiscos-*.mp4`): se partió la bisagra de la tapa; con el repuesto la tapa abre y el disco vuelve a girar. Es un render y se aclara en pantalla.
 - Apertura (`apertura.js`, dic-2026): el símbolo se imprime capa por capa, se arma el logo, vuela al menú y el telón se abre en nueve capas. Una vez por sesión, en la primera página que se abre (portada o llaveros). Un toque o el scroll la adelantan. Es la única que imprime de abajo hacia arriba.
 - Resto de la página: menú propio, sin banda en movimiento (era copia), títulos `[data-split]` palabra por palabra, párrafo `[data-scrub]` que se enciende, `.magnetic`, `[data-nav]` (menú que se oculta al bajar) y `[data-capas]` (el símbolo del cierre se arma en capas). Llaveros protagoniza desde la barra superior "Repuestos · Llaveros (desde $X)" (.mundos), igual que en su página; sin sección de productos en la portada.
 - Movimiento en `motion.js` (sin librerías). TODO entra de ARRIBA HACIA ABAJO, solo opacity/transform (nada de clip-path en bloques grandes ni backdrop-filter), respetar prefers-reduced-motion. El contenido siempre visible en reposo.
 - Película de llaveros (dic-2026, `peliculas/llaveros-*.mp4`, misma mecánica): la pesa rusa de Nitro Gym, el llavero real del dueño, tan realista que parezca foto. Terminado en una mesa con llaves, se imprime capa por capa, aparecen los colores, primer plano y piso de gimnasio con mancuerna. Es un render y se aclara en pantalla. Texturas y luces: Poly Haven (CC0).
+- Llaveros, escala de precios (dic-2026): el total siempre sube y el precio por unidad siempre baja (`totalLlaveros` en catalogo-datos.js). Se prefiere que pidan más cantidad.
 - Llaveros: marketing con el precio MÁS BAJO primero ("desde $X c/u comprando N o más") en el hero, en la portada y en la tabla de precios (ordenada del más barato al más caro, con "Mejor precio").
 - Oferta de repuestos (dic-2026, sección `#oferta` de la portada): "El segundo repuesto, a mitad de precio" (`SEGUNDA_UNIDAD` en config.js, editable en el panel). Se descuenta de la impresión de la segunda unidad igual; no se suma al descuento por cantidad. Sin vencimientos inventados. La oferta de packs de llaveros se descartó: no volver a ponerla.
 - Logo: "Co anidado" (símbolo C con la o adentro + "Depth"), en color de la paleta, nunca en blanco y negro. Archivo en /img/logo.svg (o .png). Si todavía no está, dejar un placeholder de texto "DepthCo" en nogal y un TODO.
@@ -207,7 +210,7 @@ Precio estimado: $<total> ($<unitario> c/u)
 - Cada página tiene CSP en un <meta>. No agregar scripts inline ni de otros dominios sin actualizar la CSP.
 - El importmap de three.js lleva huellas de integridad (sha384) y su hash (sha256) va en la CSP de index.html. Si se cambia, recalcular ambos.
 - Nunca poner tokens ni claves en el repo. Mail armado por JS (no escribirlo en el HTML). Links de datos validados con `DepthCoDatos.url`.
-- Correr `node test/seguridad.test.js` y `node test/precios.test.js` antes de terminar.
+- Correr `node test/seguridad.test.js`, `node test/precios.test.js` y `node test/portadas.test.js` antes de terminar.
 
 ## Reglas para Claude
 - Commits chicos y descriptivos.

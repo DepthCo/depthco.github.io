@@ -82,7 +82,18 @@ ffmpeg -framerate 30 -i %03d.png -c:v libx264 -bf 0 -g 8 -keyint_min 8 -sc_thres
 
 La de llaveros funciona igual: `peliculas/llaveros-g.mp4`, `llaveros-c.mp4` y `llaveros.webp`, en `llaveros.html`.
 
-Si cambia la cantidad de cuadros, actualizar `data-tramos` en la página.
+Si cambia la cantidad de cuadros, actualizar `data-tramos` en la página (y `tramos` en `portadas.js`).
+
+### Portadas que rotan
+
+La página principal tiene varias portadas y muestra una según la fecha (`portadas.js`): la más nueva se estrena en su día, dura una semana
+y después van pasando en orden. Las fechas y cada cuántos días cambia se editan en el panel, pestaña "Portadas".
+Para ver una antes de su fecha: `index.html?portada=tocadiscos`.
+
+Para sumar la portada de un reel nuevo:
+1. Dejar `peliculas/nombre-g.mp4`, `nombre-c.mp4` y `nombre.webp`, contando la misma historia en los mismos cinco tramos (rota, moneda y regla, relevado, impresión, vuelve a andar).
+2. Agregarla en `LISTA` de `portadas.js` y en `PORTADAS` de `config.js`, con fecha unos días después del reel.
+3. Correr `node test/portadas.test.js`.
 
 ## Seguridad
 
@@ -96,7 +107,7 @@ Protecciones incluidas:
 - **Mail protegido de bots:** se arma en el navegador, no aparece escrito en el HTML.
 - **Datos del catálogo saneados:** textos escapados; solo se aceptan fotos propias (`img/…`) y links `https://`.
 - **Panel:** no aparece en buscadores, no guarda si lo meten dentro de otra página y sin token no puede modificar nada.
-- `node test/seguridad.test.js` verifica todo esto. Correlo junto con `node test/precios.test.js` después de cada cambio.
+- `node test/seguridad.test.js` verifica todo esto. Correlo junto con `node test/precios.test.js` y `node test/portadas.test.js` después de cada cambio.
 
 Lo que tenés que hacer vos en GitHub (una sola vez):
 1. Activar la **verificación en dos pasos** en tu cuenta (Settings → Password and authentication).
@@ -163,6 +174,8 @@ Si los gramos del cotizador se alejan mucho de los del slicer, ajustá `FACTOR_R
 | `cotizador-foto.js` | Pestaña "Tengo una foto o la pieza" |
 | `cotizador-archivo.js` | Pestaña "Tengo el archivo": visor 3D (three.js por CDN), volumen STL/3MF |
 | `test/precios.test.js` | Chequeo contra el mercado y del catálogo |
+| `portadas.js` | Portadas que rotan: qué película toca hoy |
+| `test/portadas.test.js` | Chequeo de las portadas y su rotación |
 | `test/seguridad.test.js` | Chequeos de seguridad (CSP, integridad, secretos) |
 | `motion.js` | Movimiento: intro con el símbolo, títulos palabra por palabra, párrafo que se enciende, botones magnéticos, menú que se oculta, scroll arriba al cambiar de página |
 | `CLAUDE.md` | Brief del proyecto para Claude |

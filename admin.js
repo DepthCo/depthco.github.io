@@ -1,6 +1,6 @@
 /*
  * DepthCo — Panel de administración.
- * Edita data/catalogo.json (llaveros y lámparas) y config.js (precios de repuestos).
+ * Edita data/catalogo.json (llaveros y lámparas) y config.js (precios de repuestos y fechas de las portadas).
  * Guarda directo en GitHub con un token del dueño (queda solo en este navegador), o descarga los archivos.
  */
 (function () {
@@ -103,7 +103,8 @@
       " * RECARGO_URGENTE: 0.30 = +30% · FACTOR_RELLENO: fracción de material según relleno\n" +
       " * SEGUNDA_UNIDAD: descuento en la segunda unidad igual (0.5 = a mitad de precio; 0 = sin oferta) · DESCUENTO_CANTIDAD: descuento desde X unidades · CANTIDAD_CONSULTAR: desde acá se pide consultar\n" +
       " * MATERIALES: densidad (g/cm³), costoKg ($), velocidad (g/h, se calibra contra el slicer)\n" +
-      " * NIVELES_DISENO: precio \"desde\" del diseño por nivel · GRAMOS_RELEVAMIENTO: gramos por unidad sin archivo\n */\n" +
+      " * NIVELES_DISENO: precio \"desde\" del diseño por nivel · GRAMOS_RELEVAMIENTO: gramos por unidad sin archivo\n" +
+      " * PORTADAS: desde qué día entra cada portada (\"\" = apagada) · PORTADA_ROTA_DIAS: cada cuántos días cambia (portadas.js)\n */\n" +
       "var DEPTHCO_CONFIG = " + JSON.stringify(cfg, null, 2) + ";\n\n" +
       'if (typeof module !== "undefined") module.exports = DEPTHCO_CONFIG;\n';
   }
@@ -125,7 +126,7 @@
   function campo(label, path, tipo, extra) {
     extra = extra || {};
     var v = get(path), id = "f-" + path.replace(/\./g, "-");
-    var inputTipo = tipo === "text" || tipo === "url" ? "text" : tipo === "color" ? "color" : tipo === "area" ? null : "number";
+    var inputTipo = tipo === "text" || tipo === "url" ? "text" : tipo === "color" || tipo === "date" ? tipo : tipo === "area" ? null : "number";
     var input = tipo === "area"
       ? '<textarea id="' + id + '" data-path="' + path + '" data-type="text" rows="2">' + esc(v) + '</textarea>'
       : '<input id="' + id + '" type="' + inputTipo + '" data-path="' + path + '" data-type="' + tipo + '" value="' + esc(valorMostrado(v, tipo)) + '"' +
@@ -232,6 +233,20 @@
       '<div class="campos">' + campo("Qué incluye", p + ".incluye", "area") + campo("Plazo", p + ".plazo", "text") + '</div>');
   }
 
+  function renderPortadas() {
+    var c = "cfg", P = window.DepthCoPortadas, cfg = S.cfg;
+    var hoy = P.elegir(cfg.PORTADAS, cfg.PORTADA_ROTA_DIAS, Date.now());
+    return card("Portadas de la página principal",
+      (cfg.PORTADAS || []).map(function (p, i) {
+        var nombre = P.LISTA[p.id] ? P.LISTA[p.id].nombre : p.id;
+        return '<div class="fila"><strong class="fila__tit">' + esc(nombre) + (p.id === hoy ? " · se ve hoy" : "") + '</strong>' +
+          campo("Se estrena el", c + ".PORTADAS." + i + ".desde", "date") +
+          '<a class="btn btn--small btn--ghost" href="index.html?portada=' + encodeURIComponent(p.id) + '" target="_blank" rel="noopener">Ver</a></div>';
+      }).join("") +
+      '<div class="fila">' + campo("Cambia cada (días)", c + ".PORTADA_ROTA_DIAS", "num") + '</div>',
+      "La más nueva entra en su fecha; después van rotando en orden. Con la fecha vacía, esa portada no se muestra.");
+  }
+
   function renderRepuestos() {
     var c = "cfg";
     var niveles = Object.keys(S.cfg.NIVELES_DISENO).map(function (k) {
@@ -270,7 +285,7 @@
     card("Materiales", mats, "La velocidad se ajusta comparando con el slicer (ver la tabla de calibración del README).");
   }
 
-  var RENDER = { llaveros: renderLlaveros, lamparas: renderLamparas, repuestos: renderRepuestos };
+  var RENDER = { llaveros: renderLlaveros, lamparas: renderLamparas, repuestos: renderRepuestos, portadas: renderPortadas };
   function render(tab) {
     tab = tab || tabActual;
     if (!RENDER[tab] || !S.cat) return;

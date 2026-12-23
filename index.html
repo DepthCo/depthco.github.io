@@ -43,6 +43,8 @@
   <link rel="stylesheet" href="pelicula.css">
   <link rel="stylesheet" href="styles.css">
   <script src="motion.js"></script>
+  <script src="config.js"></script>
+  <script src="portadas.js"></script>
   <script src="apertura.js"></script>
   <script type="importmap">
     {
@@ -91,7 +93,8 @@
   </header>
 
   <main id="main">
-    <!-- 1. PORTADA + CÓMO TRABAJAMOS: una película de renders que avanza con el scroll (pelicula.js) -->
+    <!-- 1. PORTADA + CÓMO TRABAJAMOS: una película de renders que avanza con el scroll (pelicula.js).
+         Acá está la del torno; portadas.js la cambia por la que toca hoy. -->
     <section id="inicio" class="peli hero" data-peli="peliculas/torno" data-tramos="0,72,120,168,216,287" data-piso="0 CBC0B1,2.08 CBC0B1,2.17 99836E,2.32 4B2A19,3 4F3123,3.15 2A2521,4.12 26221D,4.26 CBC0B1" data-hero aria-label="DepthCo y cómo trabajamos">
       <div class="peli__fija">
         <canvas aria-hidden="true"></canvas>
@@ -124,7 +127,7 @@
             <p>Imprimimos una muestra para verificar que calce en su lugar. Está incluida en las piezas de nivel medio.</p>
           </li>
           <li class="peli__paso es-oscura" data-desde="4.36" data-hasta="5">
-            <h3>Y la máquina vuelve a andar</h3>
+            <h3 data-portada-final>Y la máquina vuelve a andar</h3>
             <p>Fabricamos el repuesto final en el material que necesita. El archivo queda guardado para la próxima.</p>
             <a class="btn btn--primary" href="#cotizador" data-tab="foto">Ver cuánto sale</a>
           </li>
@@ -458,7 +461,6 @@
 
 
 
-  <script src="config.js"></script>
   <script src="pricing.js"></script>
   <script src="catalogo-datos.js"></script>
   <script src="main.js"></script>

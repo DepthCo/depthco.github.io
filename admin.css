@@ -73,6 +73,7 @@ code { background: var(--hueso); padding: 1px 5px; border-radius: 3px; }
 
 .campos { display: grid; gap: 10px; flex: 1; min-width: 0; }
 .fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.fila + .fila { margin-top: 14px; }
 .fila > .f { flex: 1 1 180px; }
 .fila .f--s { flex: 0 1 170px; }
 .fila .f--xs { flex: 0 0 64px; }

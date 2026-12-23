@@ -1,0 +1,75 @@
+/*
+ * DepthCo — portadas que rotan. Cada una es una película (pelicula.js) con la misma historia de cuatro pasos.
+ * Se carga en <head>, antes que el resto: elige cuál toca hoy y la pone mientras se arma la página, así no parpadea.
+ *
+ * Cuál toca (fechas y días en config.js: PORTADAS y PORTADA_ROTA_DIAS, editables en el panel):
+ *   - Es la misma para todos y cambia por fecha, a la medianoche de Argentina.
+ *   - La más nueva se estrena en su fecha y dura PORTADA_ROTA_DIAS. Después sigue la más vieja, y así en orden.
+ *   - Sin fecha, la portada está apagada. Si no queda ninguna, se ve la que está escrita en index.html (el torno).
+ *
+ * Para verla antes de su fecha: index.html?portada=tocadiscos
+ * Para sumar una: los tres archivos en peliculas/ (ver README), una entrada acá y su fecha en config.js.
+ */
+var DepthCoPortadas = {
+  LISTA: {
+    torno: {
+      nombre: "Torno",
+      peli: "peliculas/torno", tramos: "0,72,120,168,216,287", fondo: "#cbc0b1",
+      piso: "0 CBC0B1,2.08 CBC0B1,2.17 99836E,2.32 4B2A19,3 4F3123,3.15 2A2521,4.12 26221D,4.26 CBC0B1",
+      alt: "Torno de taller con la palanca de velocidades partida",
+      final: "Y la máquina vuelve a andar"
+    },
+    tocadiscos: {
+      nombre: "Tocadiscos",
+      peli: "peliculas/tocadiscos", tramos: "0,72,120,168,216,311", fondo: "#d8cdbf",
+      piso: "0 CBB5A0",
+      alt: "Tocadiscos con la bisagra de la tapa partida",
+      final: "Y el disco vuelve a girar"
+    }
+  },
+
+  // Días desde 1970 de una fecha "AAAA-MM-DD"; null si no es una fecha
+  dia: function (f) {
+    var t = /^\d{4}-\d{2}-\d{2}$/.test(f || "") ? Date.parse(f + "T00:00:00Z") : NaN;
+    return isNaN(t) ? null : t / 864e5;
+  },
+  // Qué portada toca en un momento dado (ms). Argentina es UTC-3 todo el año.
+  elegir: function (portadas, rota, ahora) {
+    var hoy = Math.floor((ahora - 3 * 36e5) / 864e5), lista = this.LISTA, dia = this.dia;
+    var van = (portadas || []).filter(function (p) {
+      var d = dia(p.desde);
+      return Object.prototype.hasOwnProperty.call(lista, p.id) && d !== null && d <= hoy;
+    }).sort(function (a, b) { return dia(a.desde) - dia(b.desde); });
+    if (!van.length) return null;
+    var vueltas = Math.floor((hoy - dia(van[van.length - 1].desde)) / Math.max(1, Math.round(rota) || 7));
+    return van[(van.length - 1 + vueltas) % van.length].id;
+  }
+};
+
+if (typeof module !== "undefined") module.exports = DepthCoPortadas;
+else (function () {
+  var P = DepthCoPortadas, cfg = window.DEPTHCO_CONFIG || {};
+  var pedida = (location.search.match(/[?&]portada=([a-z0-9-]+)/) || [])[1];
+  var id = pedida && Object.prototype.hasOwnProperty.call(P.LISTA, pedida) ? pedida : P.elegir(cfg.PORTADAS, cfg.PORTADA_ROTA_DIAS, Date.now());
+  var d = id && P.LISTA[id];
+  if (!d) return;
+
+  // La página se va armando de arriba hacia abajo: se cambia cada parte apenas aparece
+  function poner() {
+    var s = document.querySelector("[data-hero].peli");
+    if (!s) return false;
+    if (s.dataset.portada !== id) {
+      s.dataset.portada = id;
+      s.dataset.peli = d.peli; s.dataset.tramos = d.tramos; s.dataset.piso = d.piso;
+      s.style.setProperty("--peli-fondo", d.fondo);
+    }
+    var img = s.querySelector(".peli__quieta"), fin = s.querySelector("[data-portada-final]");
+    if (img && img.getAttribute("src") !== d.peli + ".webp") { img.src = d.peli + ".webp"; img.alt = d.alt; }
+    if (fin && fin.textContent !== d.final) fin.textContent = d.final;
+    return !!fin;
+  }
+  if (poner()) return;
+  var ob = new MutationObserver(function () { if (poner()) ob.disconnect(); });
+  ob.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { poner(); ob.disconnect(); });
+})();
