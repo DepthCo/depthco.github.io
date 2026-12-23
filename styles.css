@@ -451,7 +451,8 @@ select:focus, input:focus { border-color: var(--oxido); outline: none; box-shado
 }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .con-peli .hero__title { font-size: 1.5rem; max-width: 15em; }
-  .con-peli .hero__lead { font-size: .92rem; line-height: 1.4; margin-bottom: .9em; }
+  .con-peli .peli__pie { padding: 2px 8px; border-radius: 4px; background: rgb(237 230 218 / .8); }
+  .con-peli .hero__lead { font-size: .92rem; line-height: 1.4; max-width: 30ch; margin-bottom: .9em; }
   .con-peli .hero__instant { display: none; }
   .con-peli .hero__actions .btn { min-height: 42px; padding: 7px 14px; font-size: .92rem; }
   .con-peli .peli__paso h3 { font-size: 1.6rem; }

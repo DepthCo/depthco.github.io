@@ -224,7 +224,7 @@
     descomprimir(f);
     const a = Math.floor(f), b = Math.min(n, a + 1);
     // Al frenar, la mezcla se resuelve hacia un solo cuadro: quieta, la imagen queda nítida
-    const mezcla = lim((f - a - 0.5) * (1 + 5 * quieto) + 0.5);
+    const mezcla = quieto === 1 ? Math.round(f - a) : lim((f - a - 0.5) * (1 + 30 * quieto * quieto) + 0.5);
     let ma = mapas.get(a), mb = mapas.get(b);
     const exacto = (ma || mezcla === 1) && (mb || mezcla === 0);
     if (!exacto) {
