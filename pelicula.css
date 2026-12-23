@@ -14,6 +14,8 @@
 .con-peli .peli.lista canvas { opacity: 1; }
 /* Aclara el lado del texto donde la imagen es clara */
 .con-peli .peli__velo { display: block; position: absolute; inset: -40px auto -40px 0; width: 56%; background: linear-gradient(to right, var(--peli-fondo) 52%, transparent); }
+/* Y lo oscurece en los pasos de noche, si la imagen queda clara para el texto (--peli-sombra, portadas.js) */
+.con-peli .peli__velo--oscuro { background: linear-gradient(to right, rgb(43 42 40 / var(--peli-sombra, 0)) 45%, transparent); }
 .con-peli .peli__quieta { display: none; }
 .con-peli .peli__pasos { display: block; position: static; padding: 0; max-width: none; }
 .con-peli .peli__paso { position: absolute; left: var(--peli-izq); width: min(38%, 440px); top: 50%; margin-top: -110px; opacity: 0; visibility: hidden; }

@@ -7,6 +7,8 @@
  *   - La más nueva se estrena en su fecha y dura PORTADA_ROTA_DIAS. Después sigue la más vieja, y así en orden.
  *   - Sin fecha, la portada está apagada. Si no queda ninguna, se ve la que está escrita en index.html (el torno).
  *
+ * En cada una: fondo aclara el lado del texto, sombra (0 a 1) lo oscurece en los pasos de noche y piso es el color de abajo en el celular.
+ *
  * Para verla antes de su fecha: index.html?portada=tocadiscos
  * Para sumar una: los tres archivos en peliculas/ (ver README), una entrada acá y su fecha en config.js.
  */
@@ -22,7 +24,8 @@ var DepthCoPortadas = {
     tocadiscos: {
       nombre: "Tocadiscos",
       peli: "peliculas/tocadiscos", tramos: "0,72,120,168,216,311", fondo: "#d8cdbf",
-      piso: "0 CBB5A0",
+      piso: "0 C4AC92,2.05 BFA88F,2.2 5E4733,2.9 5A4430,3.1 54432D,3.92 4F3F2A,4.03 6B543A,4.2 C0A88E,5 C4AC92",
+      sombra: 0.5,
       alt: "Tocadiscos con la bisagra de la tapa partida",
       final: "Y el disco vuelve a girar"
     }
@@ -62,6 +65,7 @@ else (function () {
       s.dataset.portada = id;
       s.dataset.peli = d.peli; s.dataset.tramos = d.tramos; s.dataset.piso = d.piso;
       s.style.setProperty("--peli-fondo", d.fondo);
+      s.style.setProperty("--peli-sombra", d.sombra || 0);
     }
     var img = s.querySelector(".peli__quieta"), fin = s.querySelector("[data-portada-final]");
     if (img && img.getAttribute("src") !== d.peli + ".webp") { img.src = d.peli + ".webp"; img.alt = d.alt; }

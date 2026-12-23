@@ -429,7 +429,7 @@ select:focus, input:focus { border-color: var(--oxido); outline: none; box-shado
 .peli__paso p { font-size: 1.12rem; }
 .peli__paso .btn { margin-top: 22px; }
 .peli__pie { color: var(--texto-2); padding: 0 var(--gutter); }
-.con-peli .peli__pie { right: 88px; padding: 0; }
+.con-peli .peli__pie { right: 88px; padding: 0; color: var(--grafito); }
 .con-peli .es-clara { color: var(--hueso); }
 .con-peli .es-oscura { color: var(--grafito); }
 .con-peli .es-oscura h3 { color: var(--nogal); }
