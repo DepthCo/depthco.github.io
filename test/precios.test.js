@@ -76,6 +76,12 @@ if (cat) {
   const tr = cat.llaveros.precios;
   check(tr.length > 0 && tr[0].desde === 1 && tr.every((t, i) => i === 0 || t.desde > tr[i - 1].desde),
     "Llaveros: los tramos de precio arrancan en 1 unidad y van en orden");
+  const D = require("../catalogo-datos.js"), tot = n => D.totalLlaveros(tr, n);
+  let sube = true, baja = true;
+  for (let n = 2; n <= 400; n++) { if (tot(n) <= tot(n - 1)) sube = false; if (tot(n) / n > tot(n - 1) / (n - 1) + 100 / n) baja = false; }
+  check(sube, "Llaveros: pedir uno más siempre suma al total (sin saltos entre tramos)");
+  check(baja, "Llaveros: el precio por unidad nunca sube al pedir más");
+  check(tr.every(t => tot(t.desde) === t.unitario * t.desde), "Llaveros: en cada tramo se cobra el precio publicado");
   check(cat.llaveros.modelos.every(m => m.nombre) && cat.lamparas.modelos.every(m => m.nombre), "Todos los productos tienen nombre");
   check(cat.llaveros.colores.every(c => /^#[0-9a-f]{6}$/i.test(c.hex)), "Colores de llaveros con código válido");
 }

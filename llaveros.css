@@ -201,6 +201,7 @@ input:disabled { opacity: .45; }
   padding: 20px 18px; display: grid; gap: 4px; align-content: start;
 }
 .tier--mejor { background: var(--oxido); border-color: var(--oxido); color: #fff; }
+.tier--mejor { grid-column: span 2; }
 .tier--mejor .tier__price { color: #fff; font-size: clamp(2rem, 6vw, 2.8rem); }
 .tier__badge { justify-self: start; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; background: var(--hueso); color: var(--nogal); font-weight: 700; font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; }
 .tier.is-active { background: var(--hueso); border-color: var(--hueso); color: var(--nogal); }

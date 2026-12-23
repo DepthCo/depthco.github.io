@@ -7,15 +7,27 @@
         "unitario": 4500
       },
       {
-        "desde": 10,
+        "desde": 5,
         "unitario": 3800
       },
       {
-        "desde": 50,
+        "desde": 10,
         "unitario": 3000
       },
       {
+        "desde": 25,
+        "unitario": 2300
+      },
+      {
+        "desde": 50,
+        "unitario": 1900
+      },
+      {
         "desde": 100,
+        "unitario": 1500
+      },
+      {
+        "desde": 200,
         "unitario": 1300
       }
     ],

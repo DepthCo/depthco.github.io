@@ -66,7 +66,8 @@ Página aparte, con la misma paleta y otra estética: `llaveros.html`.
 Los datos están en `data/catalogo.json` (se edita desde el panel). Los modelos y precios que vienen cargados son de ejemplo.
 
 - **Llaveros:** el cliente elige con nombre, con logo, del catálogo o "Tengo una idea". Solo el logo paga diseño (una vez);
-  el resto paga el precio por cantidad. Colores: la lista del panel más "Otro" (lo escribe el cliente).
+  el resto paga el precio por cantidad. Cada tramo es un punto fijo y en el medio el total sube parejo (`totalLlaveros` en
+  `catalogo-datos.js`): pedir más nunca sale menos en total. Colores: la lista del panel más "Otro" (lo escribe el cliente).
 - Los productos se muestran con fotos reales. Sin foto, van con texto.
 
 ## Películas (portada)

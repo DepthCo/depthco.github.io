@@ -30,6 +30,16 @@ var DepthCoDatos = {
     var t = precios[0];
     precios.forEach(function (p) { if (cantidad >= p.desde) t = p; });
     return t;
+  },
+  // Total por una cantidad de llaveros. Los tramos son puntos fijos y en el medio el total sube parejo de uno a otro:
+  // así el precio por unidad baja con cada llavero y nunca sale más barato pedir más cantidad.
+  totalLlaveros: function (precios, cantidad) {
+    var t = this.tramo(precios, cantidad), sig = precios[precios.indexOf(t) + 1], total = t.unitario * cantidad;
+    if (sig) {
+      var a = t.unitario * t.desde, b = sig.unitario * sig.desde;
+      total = a + (b - a) * (cantidad - t.desde) / (sig.desde - t.desde);
+    }
+    return Math.round(total / 100) * 100;
   }
 };
 

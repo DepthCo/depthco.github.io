@@ -89,12 +89,13 @@
       var barato = L.precios.reduce(function (m, p) { return !m || p.unitario < m.unitario ? p : m; }, null);
       $("ll-tiers").innerHTML = L.precios.map(function (p, i) {
         var sig = L.precios[i + 1];
-        var rango = sig ? (p.desde === sig.desde - 1 ? p.desde : p.desde + " a " + (sig.desde - 1)) + " unidades" : p.desde + " o más";
+        var rango = !sig ? p.desde + " o más" : p.desde + (p.desde === 1 ? " unidad" : " unidades");
         var ahorro = base > p.unitario ? Math.round((1 - p.unitario / base) * 100) : 0;
         return '<li class="tier' + (p === activo ? " is-active" : "") + (p === barato ? " tier--mejor" : "") + '">' +
           (p === barato ? '<span class="tier__badge">Mejor precio</span>' : "") +
           '<span class="tier__qty">' + rango + '</span>' +
-          '<span class="tier__price">' + pesos(p.unitario) + '</span><span class="tier__unit">por llavero' + (ahorro ? " · " + ahorro + "% menos" : "") + '</span></li>';
+          '<span class="tier__price">' + pesos(p.unitario) + '</span><span class="tier__unit">por llavero' + (ahorro ? " · " + ahorro + "% menos" : "") + '</span>' +
+          (p.desde > 1 ? '<span class="tier__unit">' + pesos(p.unitario * p.desde) + " los " + p.desde + '</span>' : "") + '</li>';
       }).reverse().join("");
     }
 
@@ -122,12 +123,12 @@
       var forma = form.forma ? form.forma.value : "";
       var modelo = modo === "catalogo" && form.modelo ? L.modelos[Number(form.modelo.value)] : null;
 
-      // Precio por unidad: modelo con precio fijo, o tramos por cantidad
+      // Modelo con precio fijo, o escala por cantidad
       var t = D.tramo(L.precios, cantidad);
-      var unitario = modelo && modelo.precio ? modelo.precio : t.unitario;
       dibujarTramos(modelo && modelo.precio ? null : t);
       var consultar = cantidad >= L.cantidadConsultar;
-      var subtotal = unitario * cantidad;
+      var subtotal = modelo && modelo.precio ? modelo.precio * cantidad : D.totalLlaveros(L.precios, cantidad);
+      var unitario = subtotal / cantidad;
       var conLogo = modo === "logo";
 
       var detalle = modo === "nombre" ? "“" + (el.texto.value.trim() || "…") + "”"
@@ -148,7 +149,7 @@
         el.unit.textContent = (cantidad > 1 ? cantidad + " llaveros · " : "1 llavero · ") + pesos(unitario) + " c/u";
         var sig = !(modelo && modelo.precio) && L.precios.find(function (p) { return p.desde > cantidad; });
         el.alerta.hidden = !sig;
-        if (sig) el.alerta.textContent = "Desde " + sig.desde + " unidades bajan a " + pesos(sig.unitario) + " c/u.";
+        if (sig) el.alerta.textContent = "Con " + sig.desde + " te quedan a " + pesos(sig.unitario) + " c/u.";
       }
       el.logoRow.hidden = !conLogo;
       el.logoPrecio.textContent = pesos(L.disenoLogo);
