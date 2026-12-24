@@ -195,6 +195,10 @@ var DEPTHCO_CONFIG = {
     {
       "id": "avion",
       "desde": "2027-01-11"
+    },
+    {
+      "id": "licuadora",
+      "desde": "2027-01-18"
     }
   ]
 };

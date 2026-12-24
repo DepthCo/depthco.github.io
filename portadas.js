@@ -44,6 +44,14 @@ var DepthCoPortadas = {
       sombra: 0.5,
       alt: "Avión de papel hecho de plástico con un ala partida",
       final: "Y vuelve a volar"
+    },
+    licuadora: {
+      nombre: "Licuadora",
+      peli: "peliculas/licuadora", tramos: "0,72,120,168,216,311", fondo: "#d3bfa8",
+      piso: "0 C9B196,.6 C0A888,.9 C6AE93,1.92 C8B196,2.08 967A58,2.25 3D3223,2.83 3B2D1C,3 362718,3.33 4A3825,3.96 483622,4.06 94754F,4.2 C0A482,5 C9AF90",
+      sombra: 0.5,
+      alt: "Licuadora con el acople del motor sin dientes",
+      final: "Y vuelve a licuar"
     }
   },
 
