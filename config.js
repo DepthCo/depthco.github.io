@@ -203,6 +203,10 @@ var DEPTHCO_CONFIG = {
     {
       "id": "aluminio",
       "desde": "2027-01-25"
+    },
+    {
+      "id": "batidora",
+      "desde": "2027-02-08"
     }
   ]
 };

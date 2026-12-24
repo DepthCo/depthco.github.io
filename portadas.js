@@ -61,6 +61,14 @@ var DepthCoPortadas = {
       sombra: 0.5,
       alt: "Brazo robot parado con un dedo de aluminio de la pinza partido",
       final: "Y la línea vuelve a andar"
+    },
+    batidora: {
+      nombre: "Batidora",
+      peli: "peliculas/batidora", tramos: "0,72,120,168,216,311", fondo: "#d2c1ae",
+      piso: "0 C7B4A3,1.94 C7B6A6,2 B3A090,2.08 482A19,2.21 26150B,2.38 1F1109,3.23 43311E,3.98 422B1A,4.06 572C17,4.21 7C5445,4.25 B7A799,4.27 C3B6A9,5 CDB3A0",
+      sombra: 0.5,
+      alt: "Batidora de cocina con el engranaje de nylon sin dientes",
+      final: "Y vuelve a amasar"
     }
   },
 
