@@ -199,6 +199,10 @@ var DEPTHCO_CONFIG = {
     {
       "id": "licuadora",
       "desde": "2027-01-18"
+    },
+    {
+      "id": "aluminio",
+      "desde": "2027-01-25"
     }
   ]
 };

@@ -7,6 +7,7 @@
  *   - La más nueva se estrena en su fecha y dura PORTADA_ROTA_DIAS. Después sigue la más vieja, y así en orden.
  *   - Sin fecha, la portada está apagada. Si no queda ninguna, se ve la que está escrita en index.html (el torno).
  *
+ * credito es para los modelos 3D de otros con licencia CC BY: se muestra al lado de "Render 3D ilustrativo". No sacarlo.
  * En cada una: fondo aclara el lado del texto, sombra (0 a 1) lo oscurece en los pasos de noche y piso es el color de abajo en el celular.
  *
  * Para verla antes de su fecha: index.html?portada=tocadiscos
@@ -52,6 +53,14 @@ var DepthCoPortadas = {
       sombra: 0.5,
       alt: "Licuadora con el acople del motor sin dientes",
       final: "Y vuelve a licuar"
+    },
+    aluminio: {
+      nombre: "Aluminio",
+      peli: "peliculas/aluminio", tramos: "0,72,120,168,216,311", fondo: "#cdc5bb",
+      piso: "0 BDB7AE,1.94 CAB5A4,2 B9A291,2.06 6B4936,2.1 4E2F1E,2.23 28170E,2.38 20120B,2.79 29180D,3.04 573C19,4 4B321C,4.21 655D4E,4.25 AFA99D,4.27 BDB7AC,4.52 D6B18D,4.69 BEB9AE,5 BEB8AD",
+      sombra: 0.5,
+      alt: "Brazo robot parado con un dedo de aluminio de la pinza partido",
+      final: "Y la línea vuelve a andar"
     }
   },
 
@@ -94,7 +103,14 @@ else (function () {
     var img = s.querySelector(".peli__quieta"), fin = s.querySelector("[data-portada-final]");
     if (img && img.getAttribute("src") !== d.peli + ".webp") { img.src = d.peli + ".webp"; img.alt = d.alt; }
     if (fin && fin.textContent !== d.final) fin.textContent = d.final;
-    return !!fin;
+    // El pie es lo último de la portada: cuando aparece, ya está todo
+    var pie = s.querySelector(".peli__pie");
+    if (pie && d.credito && !pie.querySelector("a")) {
+      var a = document.createElement("a");
+      a.href = "https://creativecommons.org/licenses/by/4.0/deed.es"; a.target = "_blank"; a.rel = "noopener license"; a.textContent = "CC BY 4.0";
+      pie.append(". " + d.credito + ", modificado, ", a);
+    }
+    return !!pie;
   }
   if (poner()) return;
   var ob = new MutationObserver(function () { if (poner()) ob.disconnect(); });
