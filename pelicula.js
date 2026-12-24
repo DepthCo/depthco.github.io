@@ -201,7 +201,7 @@
       return;
     }
     // En la portada la imagen arranca debajo del menú, y es más baja porque el texto es más largo
-    const k = suave(pos, 0.2, 0.8), y0 = barra * (1 - k), alto = altoIni + (H * 0.62 - altoIni) * k, e = Math.max(W / mw, alto / mh), w = mw * e, h = mh * e, f = alto * 0.3, c = piso(pos);
+    const k = suave(pos, 0.2, 0.8), y0 = barra * (1 - suave(pos, 0.05, 0.55)), alto = altoIni + (H * 0.62 - altoIni) * k, e = Math.max(W / mw, alto / mh), w = mw * e, h = mh * e, f = alto * 0.3, c = piso(pos);
     g.drawImage(m, (W - w) / 2, y0 + (alto - h) / 2, w, h);
     g.fillStyle = `rgb(${c})`;
     if (y0 > 0) g.fillRect(0, 0, W, y0);
