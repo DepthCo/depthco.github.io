@@ -69,6 +69,15 @@ var DepthCoPortadas = {
       sombra: 0.5,
       alt: "Batidora de cocina con el engranaje de nylon sin dientes",
       final: "Y vuelve a amasar"
+    },
+    auto: {
+      nombre: "Auto",
+      peli: "peliculas/auto", tramos: "0,72,120,168,216,311", fondo: "#cbc7bd",
+      piso: "0 BCB8AA,1.94 CCB4A0,2 BDA490,2.06 78533C,2.1 5A3723,2.23 2F1B0F,2.38 26150C,3.21 563D24,4.02 513620,4.15 35201D,4.21 463230,4.25 AEA29A,4.27 C1B7AD,5 C2B7AD",
+      sombra: 0.5,
+      alt: "Auto con el vidrio caído porque se partió la grampa que lo sostiene",
+      final: "Y el vidrio vuelve a subir",
+      credito: "Auto: “Volvo S90 Recharge (Free)” de lazercar (Sketchfab)"
     }
   },
 
@@ -116,6 +125,7 @@ else (function () {
     if (pie && d.credito && !pie.querySelector("a")) {
       var a = document.createElement("a");
       a.href = "https://creativecommons.org/licenses/by/4.0/deed.es"; a.target = "_blank"; a.rel = "noopener license"; a.textContent = "CC BY 4.0";
+      pie.classList.add("peli__pie--credito");
       pie.append(". " + d.credito + ", modificado, ", a);
     }
     return !!pie;

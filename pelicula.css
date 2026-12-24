@@ -61,3 +61,7 @@ html.splash .hero *, html.splash .intro-in > * { animation-play-state: paused !i
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
 [data-nav] img { view-transition-name: logo; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+/* Con crédito del modelo 3D el pie es más largo: en el celular va arriba, para no tapar los botones */
+@media (max-aspect-ratio: 1/1) {
+  .con-peli .peli .peli__pie--credito { top: 120px; bottom: auto; left: 16px; right: 16px; width: fit-content; font-size: .7rem; line-height: 1.35; }
+}

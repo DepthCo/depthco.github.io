@@ -207,6 +207,10 @@ var DEPTHCO_CONFIG = {
     {
       "id": "batidora",
       "desde": "2027-02-08"
+    },
+    {
+      "id": "auto",
+      "desde": "2027-02-01"
     }
   ]
 };
