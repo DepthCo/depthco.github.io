@@ -103,6 +103,15 @@ var DepthCoPortadas = {
       sombra: 0.5,
       alt: "Silla con el regatón partido que raya el piso",
       final: "Y no raya más el piso"
+    },
+    autito: {
+      nombre: "Autito",
+      peli: "peliculas/autito", tramos: "0,72,120,168,216,311", fondo: "#cdb9a4",
+      piso: "0 D0B394,1.96 CFB296,2 C6A88A,2.08 865C36,2.17 5C3C1E,2.94 442E18,4.06 563D25,4.13 AC794B,4.21 AB794B,4.25 C8AA8C,4.27 CEB397,5 D0B395",
+      sombra: 0.5,
+      alt: "Autito a control remoto con una rueda caída porque se partió el brazo de la suspensión",
+      final: "Y el autito vuelve a saltar",
+      credito: "Autito: “RC car” de MolnarMihalyRobert (Sketchfab)"
     }
   },
 
