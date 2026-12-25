@@ -219,6 +219,10 @@ var DEPTHCO_CONFIG = {
     {
       "id": "mate",
       "desde": "2027-02-22"
+    },
+    {
+      "id": "silla",
+      "desde": "2027-03-01"
     }
   ]
 };

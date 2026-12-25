@@ -95,6 +95,14 @@ var DepthCoPortadas = {
       sombra: 0.5,
       alt: "Mate que se hunde en una base ablandada por el agua caliente",
       final: "Y el mate queda firme"
+    },
+    silla: {
+      nombre: "Silla",
+      peli: "peliculas/silla", tramos: "0,72,120,168,216,311", fondo: "#d2c2ae",
+      piso: "0 CAB59F,1.96 C6B5A1,2 B6A28D,2.08 5B3A1C,2.31 3D2510,3.81 452D16,4.07 5E3B1B,4.21 7A522F,4.25 BAA58F,4.27 C6B4A1,5 C7B6A3",
+      sombra: 0.5,
+      alt: "Silla con el regatón partido que raya el piso",
+      final: "Y no raya más el piso"
     }
   },
 
