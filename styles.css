@@ -429,7 +429,7 @@ select:focus, input:focus { border-color: var(--oxido); outline: none; box-shado
 .peli__paso p { font-size: 1.12rem; }
 .peli__paso .btn { margin-top: 22px; }
 .peli__pie { color: var(--texto-2); padding: 0 var(--gutter); }
-.con-peli .peli__pie { right: 88px; padding: 2px 8px; border-radius: 4px; color: var(--grafito); background: rgb(237 230 218 / .8); }
+.con-peli .peli__pie { right: 88px; width: fit-content; margin-left: auto; padding: 2px 8px; border-radius: 4px; color: var(--grafito); background: rgb(237 230 218 / .8); }
 .con-peli .es-clara { color: var(--hueso); }
 .con-peli .es-oscura { color: var(--grafito); }
 .con-peli .es-oscura h3 { color: var(--nogal); }
@@ -441,6 +441,7 @@ select:focus, input:focus { border-color: var(--oxido); outline: none; box-shado
 .con-peli .topbar { position: fixed; left: 0; right: 0; opacity: .999; }
 @media (max-aspect-ratio: 1/1) {
   .con-peli .hero__inner { padding: 0 20px; }
+  .con-peli .peli__pie { margin-left: 0; }
   .con-peli .hero__title { max-width: 16em; font-size: clamp(1.7rem, 6.9vw, 3.4rem); }
   .con-peli .hero__lead { font-size: 1rem; max-width: 44ch; margin-bottom: 1.1em; }
   .con-peli .hero__actions { gap: 8px; }

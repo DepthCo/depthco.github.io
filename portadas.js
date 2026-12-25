@@ -87,6 +87,14 @@ var DepthCoPortadas = {
       alt: "Motor con el soporte de los cables doblado por el calor",
       final: "Y aguanta el calor",
       credito: "Motor: “Internal combustion engine” de grandFX (Sketchfab)"
+    },
+    mate: {
+      nombre: "Mate",
+      peli: "peliculas/mate", tramos: "0,72,120,168,216,311", fondo: "#d0bdac",
+      piso: "0 C8B5A4,1.96 C7B4A4,2 B6A290,2.06 63432E,2.1 472815,2.38 231005,3.12 492D15,3.88 38220F,4.19 5D2908,4.22 71401F,4.25 BBA28D,4.27 CAB6A4,5 C6B4A4",
+      sombra: 0.5,
+      alt: "Mate que se hunde en una base ablandada por el agua caliente",
+      final: "Y el mate queda firme"
     }
   },
 
