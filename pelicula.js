@@ -172,7 +172,7 @@
     barra = menu ? menu.offsetHeight * esc : 0;
     // En el celular, la imagen de la portada termina donde empieza el título
     const texto = seccion.querySelector(".peli__portada > *");
-    altoIni = Math.max(r.height * 0.3, texto.offsetTop + 30) * esc - barra;
+    altoIni = Math.max(r.height * 0.3, texto.offsetTop + 8) * esc - barra;
     const w = Math.round(r.width * esc), h = Math.round(r.height * esc);
     if (w !== W || h !== H) {
       W = lienzo.width = w; H = lienzo.height = h;

@@ -48,6 +48,7 @@
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .con-peli .peli__paso { margin-top: -92px; }
   .con-peli .peli__avance { bottom: 18px; }
+  .con-peli .peli__velo { width: 66%; }
 }
 
 /* ---------- Apertura con el logo (apertura.js) ----------
@@ -64,4 +65,8 @@ html.splash .hero *, html.splash .intro-in > * { animation-play-state: paused !i
 /* Con crédito del modelo 3D el pie es más largo: en el celular va arriba, para no tapar los botones */
 @media (max-aspect-ratio: 1/1) {
   .con-peli .peli .peli__pie--credito { top: 120px; bottom: auto; left: 16px; right: 16px; width: fit-content; font-size: .7rem; line-height: 1.35; }
+}
+/* Celular acostado: el crédito en dos o tres renglones a la derecha, lejos de los botones */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .con-peli .peli .peli__pie--credito { max-width: 250px; font-size: .7rem; line-height: 1.35; }
 }
