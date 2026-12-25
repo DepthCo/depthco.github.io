@@ -211,6 +211,10 @@ var DEPTHCO_CONFIG = {
     {
       "id": "auto",
       "desde": "2027-02-01"
+    },
+    {
+      "id": "motor",
+      "desde": "2027-02-15"
     }
   ]
 };

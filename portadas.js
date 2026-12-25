@@ -78,6 +78,15 @@ var DepthCoPortadas = {
       alt: "Auto con el vidrio caído porque se partió la grampa que lo sostiene",
       final: "Y el vidrio vuelve a subir",
       credito: "Auto: “Volvo S90 Recharge (Free)” de lazercar (Sketchfab)"
+    },
+    motor: {
+      nombre: "Motor",
+      peli: "peliculas/motor", tramos: "0,72,120,168,216,311", fondo: "#cbc3b9",
+      piso: "0 BDB6AC,1.94 C5B6A8,2 B4A395,2.08 503727,2.25 2A1910,2.77 2C1B11,3.17 523D27,4.01 553D29,4.19 0D0A07,4.22 2A2520,4.25 A69F95,4.27 C0B8AD,5 C0BAB0",
+      sombra: 0.5,
+      alt: "Motor con el soporte de los cables doblado por el calor",
+      final: "Y aguanta el calor",
+      credito: "Motor: “Internal combustion engine” de grandFX (Sketchfab)"
     }
   },
 
