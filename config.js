@@ -227,6 +227,10 @@ var DEPTHCO_CONFIG = {
     {
       "id": "autito",
       "desde": "2027-03-08"
+    },
+    {
+      "id": "control",
+      "desde": "2027-03-15"
     }
   ]
 };

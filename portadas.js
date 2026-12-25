@@ -112,6 +112,14 @@ var DepthCoPortadas = {
       alt: "Autito a control remoto con una rueda caída porque se partió el brazo de la suspensión",
       final: "Y el autito vuelve a saltar",
       credito: "Autito: “RC car” de MolnarMihalyRobert (Sketchfab)"
+    },
+    control: {
+      nombre: "Control remoto",
+      peli: "peliculas/control", tramos: "0,72,120,168,216,311", fondo: "#cdb9a6",
+      piso: "0 C9B5A3,1.96 C7B4A4,2 B9A594,2.08 674732,2.33 472E1F,4.01 563D2A,4.07 563F2E,4.13 825F45,4.21 7C5438,4.25 BBA592,4.27 C6B5A3,5 C6B5A4",
+      sombra: 0.5,
+      alt: "Control remoto con la tapa de las pilas sostenida con cinta porque se partió la traba",
+      final: "Y la tapa no se sale más"
     }
   },
 
